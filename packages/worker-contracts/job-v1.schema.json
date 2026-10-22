@@ -1,0 +1,59 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://tor2build.local/schemas/worker-job-v1.json",
+    "title": "TOR2Build worker job v1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "contract_version",
+        "job_id",
+        "run_id",
+        "workspace_id",
+        "project_id",
+        "source_version_id",
+        "operation",
+        "parser",
+        "parser_contract_version",
+        "idempotency_key",
+        "lease_token",
+        "lease_expires_at",
+        "deadline_at",
+        "input",
+        "limits"
+    ],
+    "properties": {
+        "contract_version": { "const": "1" },
+        "job_id": { "type": "string", "format": "uuid" },
+        "run_id": { "type": "string", "format": "uuid" },
+        "workspace_id": { "type": "string", "format": "uuid" },
+        "project_id": { "type": "string", "format": "uuid" },
+        "source_version_id": { "type": "string", "format": "uuid" },
+        "parser": { "const": "digital-pdf-docx" },
+        "parser_contract_version": { "const": "1" },
+        "operation": {
+            "type": "string",
+            "enum": [
+                "extract-source",
+                "render-document",
+                "verify-project",
+                "start-preview",
+                "destroy-preview"
+            ]
+        },
+        "idempotency_key": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 200
+        },
+        "lease_token": { "type": "string", "minLength": 32 },
+        "lease_expires_at": { "type": "string", "format": "date-time" },
+        "deadline_at": { "type": "string", "format": "date-time" },
+        "input": { "type": "object" },
+        "limits": {
+            "type": "object",
+            "additionalProperties": {
+                "type": ["integer", "number", "string", "boolean"]
+            }
+        }
+    }
+}

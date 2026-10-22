@@ -1,0 +1,76 @@
+{
+    "$schema": "../../manifest.schema.json",
+    "id": "business-web-laravel-vue-pg",
+    "display_name": "Business Clean",
+    "version": "1.0.0",
+    "lifecycle": "supported",
+    "project_spec": ">=1.0.0 <2.0.0",
+    "application_family": "business-web",
+    "platforms": ["responsive-web"],
+    "languages": ["en", "km"],
+    "stack": {
+        "php": "8.4.1",
+        "laravel": "13.37.0",
+        "node": "24.11.0",
+        "vue": "3.5.44",
+        "typescript": "5.9.3",
+        "vite": "8.3.4",
+        "vitest": "5.0.5",
+        "postgresql": "17.6",
+        "redis": "8.2"
+    },
+    "capabilities": {
+        "web_application": "ai_task_required",
+        "reports_exports": "ai_task_required",
+        "monetary_operations": "ai_task_required",
+        "flutter_mobile": "unsupported",
+        "accounting_ledger": "unsupported",
+        "savings_lending": "unsupported",
+        "lig_tenancy": "unsupported",
+        "offline_sync": "unsupported",
+        "maps_gis": "unsupported",
+        "advanced_search": "unsupported",
+        "file_media": "unsupported"
+    },
+    "allowed_paths": [
+        "backend/**",
+        "web/**",
+        "deploy/**",
+        "docs/**",
+        "bruno/**",
+        ".github/**",
+        ".dockerignore",
+        ".env.example",
+        "compose.yaml",
+        "README.md",
+        "LICENSES.md",
+        "generation-manifest.json"
+    ],
+    "forbidden_paths": [
+        ".env",
+        "**/.env",
+        "**/vendor/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/storage/logs/**"
+    ],
+    "verification_commands": [
+        "cd backend && composer install --no-interaction --prefer-dist",
+        "cd backend && php artisan migrate:fresh --seed --force",
+        "cd backend && php artisan test",
+        "cd backend && vendor/bin/pint --test",
+        "cd backend && vendor/bin/phpstan analyse --no-progress --memory-limit=512M",
+        "cd web && npm ci",
+        "cd web && npm run typecheck",
+        "cd web && npm test",
+        "cd web && npm run build"
+    ],
+    "live_verification": {
+        "status": "passed",
+        "required_phase": "P10",
+        "ordinary_generation_enabled": true,
+        "maintainer_fixture_only": false,
+        "verified_at": "2026-10-20T16:51:49Z",
+        "evidence": "./p10-evidence.json"
+    }
+}

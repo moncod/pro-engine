@@ -1,0 +1,41 @@
+{
+    "$schema": "../../../../manifest.schema.json",
+    "id": "compact-sidebar",
+    "display_name": "Compact Sidebar",
+    "version": "1.0.0",
+    "surface": "web_administration",
+    "target": "web",
+    "lifecycle": "supported",
+    "selection": {
+        "ordinary_enabled": true,
+        "restricted_validation_only": false
+    },
+    "renderer": {
+        "status": "implemented",
+        "binding": "App\\Domain\\Generation\\CompactSidebarLayoutRenderer"
+    },
+    "compatibility": {
+        "standard_profiles": ["tor2build-standard@1.0.0"],
+        "application_presets": ["business-web-laravel-vue-pg@1.0.0"],
+        "required_capabilities": ["web_application"]
+    },
+    "languages": ["en", "km"],
+    "page_patterns": ["dashboard", "list", "form", "detail"],
+    "intended_viewports": ["desktop", "tablet", "phone"],
+    "navigation": {
+        "mode": "sidebar",
+        "desktop_behavior": "expanded_collapsible",
+        "narrow_behavior": "drawer",
+        "preserve_destination_state": true
+    },
+    "evidence": {
+        "status": "passed",
+        "artifact_revision": "1e0a754634e27341e9159d3e660d4aaed9ee9c59e0422a417d5b60ddedbee3f2",
+        "verified_at": "2026-10-21T13:45:00+07:00"
+    },
+    "limitations": [
+        "Promotion is limited to the exact registered application preset, standard profile, capabilities, languages, and web administration surface declared by this manifest.",
+        "Restricted component behavior, generated web typecheck/test/build, responsive bilingual browser, generated authorization integration, full generated backend suite, deterministic regeneration/preservation, independently extracted source archive, and maintained ordinary project-export evidence passed.",
+        "Generated application readiness still depends on project-specific requirements, verification, and conformance results."
+    ]
+}

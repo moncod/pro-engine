@@ -1,0 +1,53 @@
+{
+    "id": "business-clean-legacy",
+    "version": "0.1.2",
+    "display_name": "Business Clean legacy baseline",
+    "lifecycle": "supported",
+    "eligible_as_default": true,
+    "capabilities": {
+        "web_application": {
+            "support": "supported",
+            "reason": "The maintained 0.1.2 responsive web preset passed isolated P10 verification."
+        },
+        "flutter_mobile": {
+            "support": "unsupported",
+            "reason": "No mobile renderer is included."
+        },
+        "monetary_operations": {
+            "support": "unsupported",
+            "reason": "Exact monetary policy and arithmetic are not implemented by this legacy preset."
+        },
+        "accounting_ledger": {
+            "support": "unsupported",
+            "reason": "Ledger controls are not implemented by this legacy preset."
+        },
+        "savings_lending": {
+            "support": "unsupported",
+            "reason": "Savings and lending workflows are not implemented by this legacy preset."
+        },
+        "lig_tenancy": {
+            "support": "unsupported",
+            "reason": "LIG scoping is not implemented by this legacy preset."
+        },
+        "offline_sync": {
+            "support": "unsupported",
+            "reason": "Offline synchronization is not implemented by this legacy preset."
+        },
+        "maps_gis": {
+            "support": "unsupported",
+            "reason": "GIS behavior is not implemented by this legacy preset."
+        },
+        "advanced_search": {
+            "support": "unsupported",
+            "reason": "Advanced search is not implemented by this legacy preset."
+        },
+        "reports_exports": {
+            "support": "unsupported",
+            "reason": "Application report exports are not implemented by this legacy preset."
+        },
+        "file_media": {
+            "support": "unsupported",
+            "reason": "Managed media and quarantine are not implemented by this legacy preset."
+        }
+    }
+}

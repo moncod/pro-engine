@@ -1,0 +1,116 @@
+{
+    "schema_version": "1.0.0",
+    "report_scope": "preset_verification",
+    "standard_profile": "tor2build-standard@1.0.0",
+    "preset": "business-web-laravel-vue-pg@1.0.0",
+    "artifact_revision": "sha256:004c3d1d53ba208dc9150c7a046802ba716d6fc103da9ad045a1f829ace8b8d2",
+    "overall_status": "PASS",
+    "checks": [
+        {
+            "id": "profile_schema_valid",
+            "status": "PASS",
+            "requirement": "The versioned standard profile validates against its schema.",
+            "implementation": "packages/standards/tor2build-v1/profile.json",
+            "verification": "Opis JSON Schema validation in Tor2BuildStandardProfileTest",
+            "evidence": "Profile schema test passed."
+        },
+        {
+            "id": "dependency_locks_verified",
+            "status": "PASS",
+            "requirement": "Backend and frontend dependencies are exactly locked and installable.",
+            "implementation": "backend/composer.lock and web/package-lock.json",
+            "verification": "composer install and npm ci in an isolated container",
+            "evidence": "Locked installs passed for the exact artifact."
+        },
+        {
+            "id": "dependency_security_inventory_verified",
+            "status": "PASS",
+            "requirement": "Exact dependency graphs have no known advisories and include a declared-license inventory.",
+            "implementation": "backend/composer.lock, web/package-lock.json, and docs/dependency-inventory.json",
+            "verification": "composer audit --locked --no-dev; npm audit --package-lock-only; inventory completeness check",
+            "evidence": "The production Composer lock and complete 236-package npm graph reported zero known advisories; 138 PHP and 236 npm packages have inventory entries with no missing declared licenses."
+        },
+        {
+            "id": "synthetic_fixture_rendered",
+            "status": "PASS",
+            "requirement": "A restricted representative fixture renders deterministically.",
+            "implementation": "general-web-approved fixture",
+            "verification": "preset:render-fixture --preset-version=1.0.0 --fixture=general-web-approved",
+            "evidence": "Validation run 01a15a32-109e-7076-8650-7108e2a5b856 deterministically rendered 94 files (745,808 bytes)."
+        },
+        {
+            "id": "clean_postgresql_migrations_pass",
+            "status": "PASS",
+            "requirement": "Migrations and representative seed data apply to clean PostgreSQL.",
+            "implementation": "backend/database/migrations and DatabaseSeeder",
+            "verification": "php artisan migrate:fresh --seed --force",
+            "evidence": "PostgreSQL 17.6 migration and seed passed in isolated and reinstall stacks."
+        },
+        {
+            "id": "backend_tests_pass",
+            "status": "PASS",
+            "requirement": "Backend behavior, formatting, and static analysis pass.",
+            "implementation": "backend/tests and phpstan.neon",
+            "verification": "php artisan test; vendor/bin/pint --test; vendor/bin/phpstan analyse",
+            "evidence": "11 tests/80 assertions, Pint, and PHPStan passed."
+        },
+        {
+            "id": "frontend_typecheck_tests_build_pass",
+            "status": "PASS",
+            "requirement": "Frontend typing, tests, and production build pass.",
+            "implementation": "web/src and locked frontend toolchain",
+            "verification": "npm run typecheck; npm test; npm run build",
+            "evidence": "Typecheck, 1 test, and production build passed with Vite 8.3.4."
+        },
+        {
+            "id": "isolated_application_start_pass",
+            "status": "PASS",
+            "requirement": "The generated application starts without access to unrelated systems.",
+            "implementation": "Dockerfiles, compose.yaml, and Nginx configuration",
+            "verification": "network-isolated P10 checks and disposable Compose HTTP exercise",
+            "evidence": "Metadata/general egress was blocked; PostgreSQL, Redis, PHP-FPM, Nginx, queue, seed, and Inertia login passed."
+        },
+        {
+            "id": "operational_monitoring_verified",
+            "status": "PASS",
+            "requirement": "Redis queues, Horizon, the scheduler, and Pulse run with bounded behavior and protected dashboards.",
+            "implementation": "compose.yaml, backend/config/horizon.php, backend/config/pulse.php, and backend/routes/console.php",
+            "verification": "Horizon status; scheduler listing; dashboard authorization feature tests; Pulse request-data query in exact and independent-reinstall stacks",
+            "evidence": "Horizon ran, scheduled maintenance was registered, dashboard access required operations.view plus privileged-role MFA, and Pulse persisted useful request metrics in PostgreSQL."
+        },
+        {
+            "id": "mfa_flow_verified",
+            "status": "PASS",
+            "requirement": "Privileged roles use a concrete and verified MFA flow.",
+            "implementation": "TOTP enrollment and challenge controllers, privileged-role middleware, encrypted secrets and recovery codes, and audited security events.",
+            "verification": "Feature tests exercise enrollment, login challenge, single-use recovery, replay rejection, and privileged-role enforcement.",
+            "evidence": "Generated backend suite passed 11 tests/80 assertions including the MFA and operational dashboard scenarios."
+        },
+        {
+            "id": "source_export_reinstall_pass",
+            "status": "PASS",
+            "requirement": "The portable source archive installs and runs independently.",
+            "implementation": "Source ZIP produced from the exact rendered tree",
+            "verification": "ZIP integrity check, clean extraction, Compose build, migration/seed, queue, and HTTP login",
+            "evidence": "Export sha256:2352543134a0c4968bf5d466012fe0b5fa076882922a7f3ca7f14738fcb97d80 passed independent reinstall."
+        },
+        {
+            "id": "bilingual_documents_inspected",
+            "status": "PASS",
+            "requirement": "Khmer and English PDF/DOCX outputs are visually inspected for shaping, layout, tables, page breaks, and glyph coverage.",
+            "implementation": "evidence/documents/project-handover-{en,km}.{docx,pdf}",
+            "verification": "Render both language outputs to three PNG pages each and inspect every page at full resolution.",
+            "evidence": "Both languages are bound to artifact hash 004c3d1d...8b8d2 and all six pages passed visual inspection without clipping, overlap, missing glyph boxes, or defective page breaks."
+        },
+        {
+            "id": "conformance_report_complete",
+            "status": "PASS",
+            "requirement": "Every promotion gate has an evidence-based status for the exact revision.",
+            "implementation": "p10-conformance-report.json and p10-conformance-report.md",
+            "verification": "Report completeness test",
+            "evidence": "All thirteen promotion gates are represented and passed for one exact artifact revision."
+        }
+    ],
+    "approved_deviations": [],
+    "unresolved_limitations": []
+}

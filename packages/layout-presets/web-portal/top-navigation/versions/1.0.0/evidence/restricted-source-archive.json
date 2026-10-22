@@ -1,0 +1,50 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "restricted_synthetic_source_archive",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:58:05+07:00",
+    "artifact_revision": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+    "archive": {
+        "sha256": "ef96e7174aa3e4388d41af9a6d7a367f1c7642417557ffb3bc26c3679e5fc296",
+        "bytes": 172353,
+        "files": 101,
+        "manifest_listed_files": 100,
+        "copy_hash_matched": true,
+        "zip_integrity": "passed",
+        "unsafe_paths": 0,
+        "extracted_tree_mismatches": 0,
+        "manifest_hash_mismatches": 0
+    },
+    "verification": {
+        "backend": {
+            "tests_passed": 13,
+            "assertions": 100,
+            "warnings": 0
+        },
+        "web": {
+            "typecheck": "passed",
+            "tests_passed": 1,
+            "production_build": "passed",
+            "modules_transformed": 662,
+            "audit_vulnerabilities": 0
+        }
+    },
+    "environment": {
+        "backend_dependencies": "official composer:2 container using the extracted composer.lock",
+        "backend_runtime": "host PHP 8.4 with pcntl, pdo_pgsql, and redis",
+        "database": "dedicated PostgreSQL 17 test database",
+        "queue": "Redis 8.2 via predis",
+        "web_dependencies": "npm ci using the extracted package-lock.json"
+    },
+    "observed": [
+        "The exact clean generated tree was archived before dependency installation.",
+        "The copied archive hash matched, ZIP integrity passed, and no absolute, traversal, or backslash paths were present.",
+        "The independently extracted tree matched the source tree and all manifest-listed hashes.",
+        "Backend and web dependencies were installed only from the independently extracted copy's lockfiles.",
+        "The extracted backend full suite and web typecheck, test, and production build all passed."
+    ],
+    "limitations": [
+        "This is restricted synthetic source-archive evidence; it does not itself authorize ordinary selection or preset promotion.",
+        "Ordinary project export and final promotion remain separate decisions."
+    ]
+}

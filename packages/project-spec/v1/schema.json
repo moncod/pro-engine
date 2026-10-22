@@ -1,0 +1,613 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://tor2build.local/project-spec/v1/schema.json",
+    "title": "TOR2Build ProjectSpec v1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "project",
+        "scope",
+        "actors",
+        "requirements",
+        "entities",
+        "workflows",
+        "api_intentions",
+        "stack",
+        "decisions",
+        "unresolved_issues",
+        "source_references"
+    ],
+    "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "project": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+                "id": { "type": "string", "format": "uuid" },
+                "name": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+        },
+        "scope": {
+            "type": "object",
+            "required": [
+                "objectives",
+                "inclusions",
+                "exclusions",
+                "deliverables"
+            ],
+            "properties": {
+                "objectives": { "$ref": "#/$defs/strings" },
+                "inclusions": { "$ref": "#/$defs/strings" },
+                "exclusions": { "$ref": "#/$defs/strings" },
+                "deliverables": { "$ref": "#/$defs/strings" }
+            },
+            "additionalProperties": false
+        },
+        "actors": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["name", "permissions"],
+                "properties": {
+                    "name": { "type": "string" },
+                    "permissions": { "$ref": "#/$defs/strings" }
+                },
+                "additionalProperties": false
+            }
+        },
+        "requirements": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "code",
+                    "type",
+                    "origin",
+                    "statement",
+                    "acceptance_criteria",
+                    "revision"
+                ],
+                "properties": {
+                    "id": { "type": "string", "format": "uuid" },
+                    "code": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2,4}-[0-9]{3,}$"
+                    },
+                    "type": {
+                        "enum": [
+                            "functional",
+                            "nonfunctional",
+                            "business_rule",
+                            "constraint",
+                            "deliverable",
+                            "exclusion"
+                        ]
+                    },
+                    "origin": {
+                        "enum": ["tor_evidence", "user_decision", "ai_proposal"]
+                    },
+                    "title": { "type": "string", "minLength": 1 },
+                    "statement": { "type": "string", "minLength": 1 },
+                    "acceptance_criteria": { "$ref": "#/$defs/strings" },
+                    "revision": { "type": "integer", "minimum": 1 }
+                },
+                "additionalProperties": false
+            }
+        },
+        "entities": { "type": "array", "items": { "type": "object" } },
+        "workflows": { "type": "array", "items": { "type": "object" } },
+        "api_intentions": { "type": "array", "items": { "type": "object" } },
+        "stack": {
+            "type": "object",
+            "required": [
+                "selected_preset",
+                "preset_version",
+                "generation_configuration",
+                "generation_configuration_hash",
+                "mandatory_constraints",
+                "conflicts"
+            ],
+            "properties": {
+                "selected_preset": { "type": "string" },
+                "preset_version": { "type": "string" },
+                "generation_configuration": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "standard_profile",
+                        "capabilities",
+                        "architecture",
+                        "toolchain",
+                        "ui_preset",
+                        "languages",
+                        "business_timezone",
+                        "authorization",
+                        "financial_policy",
+                        "synchronization_policy",
+                        "required_documentation",
+                        "required_exports",
+                        "approved_deviations",
+                        "exclusions"
+                    ],
+                    "properties": {
+                        "standard_profile": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["id", "version"],
+                            "properties": {
+                                "id": { "type": "string", "minLength": 1 },
+                                "version": {
+                                    "type": "string",
+                                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                                }
+                            }
+                        },
+                        "capabilities": {
+                            "type": "array",
+                            "minItems": 11,
+                            "maxItems": 11,
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                    "name",
+                                    "state",
+                                    "reason",
+                                    "requirement_references"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "enum": [
+                                            "web_application",
+                                            "flutter_mobile",
+                                            "monetary_operations",
+                                            "accounting_ledger",
+                                            "savings_lending",
+                                            "lig_tenancy",
+                                            "offline_sync",
+                                            "maps_gis",
+                                            "advanced_search",
+                                            "reports_exports",
+                                            "file_media"
+                                        ]
+                                    },
+                                    "state": {
+                                        "enum": [
+                                            "enabled",
+                                            "not_applicable",
+                                            "unsupported",
+                                            "blocked"
+                                        ]
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "requirement_references": {
+                                        "$ref": "#/$defs/strings"
+                                    }
+                                }
+                            }
+                        },
+                        "architecture": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["style", "platforms"],
+                            "properties": {
+                                "style": { "const": "modular_monolith" },
+                                "platforms": { "$ref": "#/$defs/strings" }
+                            }
+                        },
+                        "toolchain": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "php",
+                                "laravel",
+                                "node",
+                                "vue",
+                                "typescript",
+                                "postgresql",
+                                "redis"
+                            ],
+                            "properties": {
+                                "php": { "type": "string" },
+                                "laravel": { "type": "string" },
+                                "node": { "type": "string" },
+                                "vue": { "type": "string" },
+                                "typescript": { "type": "string" },
+                                "postgresql": { "type": "string" },
+                                "redis": { "type": "string" }
+                            }
+                        },
+                        "ui_preset": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["id", "version"],
+                            "properties": {
+                                "id": { "type": "string" },
+                                "version": { "type": "string" }
+                            }
+                        },
+                        "languages": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["interface", "documents"],
+                            "properties": {
+                                "interface": { "const": ["en", "km"] },
+                                "documents": { "const": ["en", "km"] }
+                            }
+                        },
+                        "business_timezone": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "authorization": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["permission_model", "data_scope"],
+                            "properties": {
+                                "permission_model": {
+                                    "enum": ["role_based", "province_scoped"]
+                                },
+                                "data_scope": { "type": "string" }
+                            }
+                        },
+                        "financial_policy": {
+                            "type": ["object", "null"]
+                        },
+                        "synchronization_policy": {
+                            "type": ["object", "null"]
+                        },
+                        "required_documentation": {
+                            "$ref": "#/$defs/strings"
+                        },
+                        "required_exports": { "$ref": "#/$defs/strings" },
+                        "approved_deviations": {
+                            "type": "array",
+                            "items": { "type": "object" }
+                        },
+                        "exclusions": { "$ref": "#/$defs/strings" }
+                    }
+                },
+                "generation_configuration_hash": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                },
+                "ui_configuration": {
+                    "type": "object",
+                    "required": [
+                        "configuration_version",
+                        "layout",
+                        "primary_color",
+                        "brand_name",
+                        "logo",
+                        "branding",
+                        "navigation",
+                        "appearance",
+                        "density",
+                        "languages",
+                        "surfaces",
+                        "recommendation"
+                    ],
+                    "properties": {
+                        "configuration_version": { "const": "1.0.0" },
+                        "layout": {
+                            "enum": [
+                                "top-navigation",
+                                "compact-sidebar",
+                                "business-sidebar",
+                                "sidebar-workspace",
+                                "adaptive-bottom-navigation",
+                                "adaptive-drawer-navigation"
+                            ]
+                        },
+                        "primary_color": { "const": "#087f5b" },
+                        "brand_name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                        },
+                        "logo": { "type": "null" },
+                        "branding": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["name", "logo"],
+                            "properties": {
+                                "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                },
+                                "logo": { "type": "null" }
+                            }
+                        },
+                        "navigation": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "version",
+                                "surface",
+                                "home_destination",
+                                "primary_items",
+                                "utility_actions"
+                            ],
+                            "properties": {
+                                "version": { "const": "1.0.0" },
+                                "surface": {
+                                    "enum": [
+                                        "web_portal",
+                                        "web_administration",
+                                        "flutter_mobile"
+                                    ]
+                                },
+                                "home_destination": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "id",
+                                        "route",
+                                        "labels",
+                                        "visible_to"
+                                    ],
+                                    "properties": {
+                                        "id": { "const": "assets" },
+                                        "route": { "const": "/assets" },
+                                        "labels": {
+                                            "type": "object",
+                                            "additionalProperties": false,
+                                            "required": ["en", "km"],
+                                            "properties": {
+                                                "en": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 80
+                                                },
+                                                "km": {
+                                                    "type": "string",
+                                                    "minLength": 1,
+                                                    "maxLength": 80
+                                                }
+                                            }
+                                        },
+                                        "visible_to": {
+                                            "const": ["admin", "staff"]
+                                        }
+                                    }
+                                },
+                                "primary_items": { "const": [] },
+                                "utility_actions": {
+                                    "const": [
+                                        {
+                                            "id": "language_switcher",
+                                            "visible_to": ["admin", "staff"]
+                                        },
+                                        {
+                                            "id": "sign_out",
+                                            "visible_to": ["admin", "staff"]
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "appearance": { "const": "light" },
+                        "density": { "const": "comfortable" },
+                        "languages": {
+                            "const": ["en", "km"]
+                        },
+                        "surfaces": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "web_administration",
+                                "web_portal",
+                                "flutter_mobile"
+                            ],
+                            "properties": {
+                                "web_administration": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": ["enabled", "target", "preset"],
+                                    "properties": {
+                                        "enabled": { "type": "boolean" },
+                                        "target": { "const": "web" },
+                                        "preset": {
+                                            "oneOf": [
+                                                { "type": "null" },
+                                                {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "required": [
+                                                        "id",
+                                                        "version"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "enum": [
+                                                                "compact-sidebar",
+                                                                "business-sidebar"
+                                                            ]
+                                                        },
+                                                        "version": {
+                                                            "const": "1.0.0"
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "web_portal": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": ["enabled", "target", "preset"],
+                                    "properties": {
+                                        "enabled": { "type": "boolean" },
+                                        "target": { "const": "web" },
+                                        "preset": {
+                                            "oneOf": [
+                                                { "type": "null" },
+                                                {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "required": [
+                                                        "id",
+                                                        "version"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "enum": [
+                                                                "top-navigation",
+                                                                "sidebar-workspace"
+                                                            ]
+                                                        },
+                                                        "version": {
+                                                            "const": "1.0.0"
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                "flutter_mobile": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": ["enabled", "target", "preset"],
+                                    "properties": {
+                                        "enabled": { "type": "boolean" },
+                                        "target": { "const": "mobile" },
+                                        "preset": {
+                                            "oneOf": [
+                                                { "type": "null" },
+                                                {
+                                                    "type": "object",
+                                                    "additionalProperties": false,
+                                                    "required": [
+                                                        "id",
+                                                        "version"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "enum": [
+                                                                "adaptive-bottom-navigation",
+                                                                "adaptive-drawer-navigation"
+                                                            ]
+                                                        },
+                                                        "version": {
+                                                            "const": "1.0.0"
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "recommendation": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "engine_version",
+                                "surface",
+                                "preset",
+                                "selection_source",
+                                "reason_code",
+                                "tor_signals",
+                                "limitations"
+                            ],
+                            "properties": {
+                                "engine_version": { "const": "1.0.0" },
+                                "surface": {
+                                    "enum": [
+                                        "web_portal",
+                                        "web_administration",
+                                        "flutter_mobile"
+                                    ]
+                                },
+                                "preset": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": ["id", "version"],
+                                    "properties": {
+                                        "id": {
+                                            "enum": [
+                                                "top-navigation",
+                                                "compact-sidebar",
+                                                "adaptive-bottom-navigation",
+                                                "adaptive-drawer-navigation"
+                                            ]
+                                        },
+                                        "version": { "const": "1.0.0" }
+                                    }
+                                },
+                                "selection_source": {
+                                    "const": "recommendation"
+                                },
+                                "reason_code": {
+                                    "enum": [
+                                        "verified_compatible_web_layout",
+                                        "verified_compatible_admin_layout",
+                                        "verified_compatible_mobile_layout"
+                                    ]
+                                },
+                                "tor_signals": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "uniqueItems": true,
+                                    "items": {
+                                        "enum": [
+                                            "browser_workflow",
+                                            "multiple_roles",
+                                            "administrative_work",
+                                            "many_workflows"
+                                        ]
+                                    }
+                                },
+                                "limitations": {
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "items": {
+                                        "enum": [
+                                            "admin_layout_unavailable",
+                                            "mobile_layout_unavailable"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "mandatory_constraints": { "$ref": "#/$defs/strings" },
+                "conflicts": { "type": "array", "items": { "type": "object" } }
+            },
+            "additionalProperties": false
+        },
+        "decisions": { "type": "array", "items": { "type": "object" } },
+        "unresolved_issues": { "type": "array", "items": { "type": "object" } },
+        "source_references": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "requirement_id",
+                    "segment_id",
+                    "source_version_id"
+                ],
+                "properties": {
+                    "requirement_id": { "type": "string", "format": "uuid" },
+                    "segment_id": { "type": "string", "format": "uuid" },
+                    "source_version_id": { "type": "string", "format": "uuid" },
+                    "quote": { "type": ["string", "null"] }
+                },
+                "additionalProperties": false
+            }
+        }
+    },
+    "$defs": { "strings": { "type": "array", "items": { "type": "string" } } }
+}

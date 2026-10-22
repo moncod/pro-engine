@@ -1,0 +1,20 @@
+:root {
+    --sw-color-canvas: #f7f8fa;
+    --sw-color-surface: #fff;
+    --sw-color-text: #18201d;
+    --sw-color-text-muted: #65716c;
+    --sw-color-border: #dfe5e2;
+    --sw-color-brand: #087f5b;
+    --sw-color-brand-strong: #055f45;
+    --sw-color-brand-soft: #e7f6f0;
+    --sw-color-focus: #22c55e;
+    --sw-radius-control: 0.75rem;
+    --sw-radius-panel: 1rem;
+    --sw-space-control: 0.625rem;
+    --sw-space-page: clamp(1rem, 3vw, 2rem);
+    --sw-size-sidebar-compact: 5rem;
+    --sw-size-sidebar-expanded: 16rem;
+    --sw-size-topbar: 4rem;
+    --sw-size-content-max: 90rem;
+    --sw-shadow-floating: 0 16px 40px rgb(18 54 39 / 14%);
+}

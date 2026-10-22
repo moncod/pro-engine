@@ -1,0 +1,26 @@
+{
+    "layout_preset": "sidebar-workspace@1.0.0",
+    "scope": "maintained_ordinary_project_generation_and_export",
+    "status": "passed",
+    "verified_at": "2026-10-21T13:44:59+07:00",
+    "candidate_artifact_revision": "7ec819873cb2802e15f50dd92b4bc933220133f532ac2e540757e703a27ba779",
+    "verification": {
+        "test": "tests/Feature/GenerationWorkflowTest.php",
+        "scenario": "ordinary generation and portable export apply the exact approved sidebar workspace layout",
+        "generation_mode": "ordinary",
+        "approved_binding": "web_portal/sidebar-workspace@1.0.0",
+        "base_archive": "passed",
+        "portable_export": "passed",
+        "export_status": "verified",
+        "manifest_binding": "matched",
+        "versioned_shell_bytes": "matched"
+    },
+    "observed": [
+        "The project specification accepted an exact Sidebar Workspace portal-surface selection.",
+        "The planner accepted the supported binding from the approved immutable snapshot without maintainer mode.",
+        "The ordinary base archive and verified portable export retained the exact versioned SidebarWorkspaceShell source and layout metadata."
+    ],
+    "limitations": [
+        "Preset-level promotion does not certify project-specific generated business behavior; each project still requires its own verification and conformance result."
+    ]
+}

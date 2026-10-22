@@ -1,0 +1,24 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "scope": "restricted_pos_idempotency",
+    "status": "passed",
+    "artifact_revision": "1c188728b7ba7a2e7a12dac367f9d811272665ffbde133aa14bee86bd7730b5a",
+    "artifact_files": 102,
+    "fixture": "Synthetic FP-POS-1",
+    "verification": {
+        "locked_composer_install": "passed",
+        "postgresql_migrate_seed": "passed",
+        "exact_money_and_pos_tests": 4,
+        "exact_money_and_pos_assertions": 18,
+        "identical_request_replay": "passed",
+        "changed_payload_rejection": "passed",
+        "failed_operation_rollback": "passed",
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "limitations": [
+        "Restricted synthetic evidence only; ordinary generation remains disabled.",
+        "Direct concurrent-process contention and lost-response-after-commit evidence remain outstanding.",
+        "brick/math is present in the locked dependency graph but is not yet declared as a direct capability dependency."
+    ]
+}

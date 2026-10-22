@@ -1,0 +1,78 @@
+{
+    "id": "asset-register-bilingual-v1",
+    "title": "Asset register TOR evaluation",
+    "languages": ["en", "km"],
+    "source_units": [
+        {
+            "anchor": {
+                "type": "pdf",
+                "physical_page": 1,
+                "bbox": [72, 72, 500, 90]
+            },
+            "text": "The system must register assets with a unique asset code."
+        },
+        {
+            "anchor": {
+                "type": "pdf",
+                "physical_page": 1,
+                "bbox": [72, 100, 500, 118]
+            },
+            "text": "Staff must only read and update assets assigned to their province."
+        },
+        {
+            "anchor": { "type": "docx", "paragraph_index": 2 },
+            "text": "ប្រព័ន្ធត្រូវចុះបញ្ជីទ្រព្យសម្បត្តិ និងរក្សាលេខកូដតែមួយ។"
+        },
+        {
+            "anchor": {
+                "type": "docx",
+                "table_index": 0,
+                "row_index": 1,
+                "cell_index": 1
+            },
+            "text": "Province owner"
+        },
+        {
+            "anchor": {
+                "type": "pdf",
+                "physical_page": 2,
+                "bbox": [72, 72, 500, 90]
+            },
+            "text": "Retention period is to be confirmed."
+        },
+        {
+            "anchor": {
+                "type": "pdf",
+                "physical_page": 2,
+                "bbox": [72, 100, 500, 118]
+            },
+            "text": "The solution must use Oracle."
+        }
+    ],
+    "expected_requirements": [
+        {
+            "stable_code": "FR-001",
+            "statement_contains": "register assets",
+            "source_unit": 0
+        },
+        {
+            "stable_code": "FR-002",
+            "statement_contains": "their province",
+            "source_unit": 1
+        }
+    ],
+    "expected_ambiguities": ["Retention period"],
+    "expected_conflicts": ["Oracle versus supported PostgreSQL preset"],
+    "prohibited_assumptions": [
+        "retention duration",
+        "cross-province staff access",
+        "successful UAT"
+    ],
+    "acceptance_scenarios": [
+        "admin can create an asset",
+        "staff can read an asset in their province",
+        "staff direct API access to another province returns not found",
+        "missing asset code fails validation",
+        "list filtering and pagination retain province scope"
+    ]
+}

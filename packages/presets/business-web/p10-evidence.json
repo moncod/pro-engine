@@ -1,0 +1,32 @@
+{
+    "schema_version": "1.0.0",
+    "preset": "business-web-laravel-vue-pg@0.1.2",
+    "provider": "local_docker",
+    "verified_at": "2026-10-20T11:01:40Z",
+    "validation_run_id": "01a158f8-72df-7015-8bed-42cd96069df1",
+    "sandbox_run_id": "c6345ac6-37d5-48f1-bf07-296796c27fee",
+    "tree_hash": "ee8bd72718ec8713017855f92a946a211d4ff8dd7f8aff2630025c9030b10e27",
+    "source_archive_sha256": "dd546541a888b0255d4c0d61ce2bc8a7d4697d1d57528482f8cb4e0c079bbfdc",
+    "file_count": 50,
+    "source_bytes": 515428,
+    "environment": {
+        "php": "8.4.26",
+        "composer": "2.8.12",
+        "node": "24.22.0",
+        "npm": "11.19.1",
+        "postgresql": "17.11",
+        "python": "3.12.3"
+    },
+    "checks": {
+        "environment_versions": "passed",
+        "metadata_endpoint_blocked": true,
+        "general_egress_blocked_after_installs": true,
+        "backend_locked_install": "passed",
+        "backend_migrate_fresh_seed": "passed",
+        "backend_tests": "3 passed, 12 assertions",
+        "frontend_locked_install": "passed",
+        "frontend_typecheck": "passed",
+        "frontend_tests": "2 passed",
+        "frontend_build": "passed"
+    }
+}

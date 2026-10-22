@@ -1,0 +1,23 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "artifact_revision": "e8b1cff269d469dbec6bc4f5d944e88359b59ddb974d24479cebf60e93c4d8e8",
+    "artifact_files": 107,
+    "decision": "promoted",
+    "lifecycle": "supported",
+    "passed": [
+        "exact_decimal_and_rounding",
+        "postgresql_numeric_storage",
+        "duplicate_and_changed_payload_idempotency",
+        "two_process_contention",
+        "lost_response_after_commit",
+        "maker_checker_balanced_posting",
+        "immutable_posting_and_linked_reversal",
+        "close_period_and_later_day_reconciliation",
+        "direct_locked_brick_math_dependency",
+        "independent_pos_source_scope",
+        "authenticated_permission_checked_api",
+        "responsive_english_khmer_browser_workflow"
+    ],
+    "remaining": [],
+    "excluded_scope": ["accounting_ledger", "savings_lending", "lig_tenancy"]
+}

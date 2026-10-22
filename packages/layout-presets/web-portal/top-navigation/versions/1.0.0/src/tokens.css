@@ -1,0 +1,21 @@
+:root {
+    --tn-color-canvas: #f7f9fc;
+    --tn-color-surface: #ffffff;
+    --tn-color-surface-muted: #eef3f8;
+    --tn-color-text: #182230;
+    --tn-color-text-muted: #5d6b7a;
+    --tn-color-border: #d8e1ea;
+    --tn-color-brand: #075985;
+    --tn-color-brand-strong: #0c4a6e;
+    --tn-color-brand-soft: #e0f2fe;
+    --tn-color-focus: #0284c7;
+    --tn-radius-control: 0.625rem;
+    --tn-radius-card: 0.875rem;
+    --tn-space-control: 0.75rem;
+    --tn-space-header: 1rem;
+    --tn-space-page: clamp(1rem, 3vw, 2rem);
+    --tn-size-header: 4.5rem;
+    --tn-size-content-max: 90rem;
+    --tn-size-drawer: 20rem;
+    --tn-shadow-raised: 0 12px 30px rgb(15 44 67 / 10%);
+}

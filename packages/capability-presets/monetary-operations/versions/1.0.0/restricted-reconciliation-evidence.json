@@ -1,0 +1,22 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "scope": "restricted_as_of_reconciliation",
+    "status": "passed",
+    "artifact_revision": "db642f2dfc3b37ec5ef9724c7adf7fe9ae8eb3b97e39899761f996cc3ced503c",
+    "artifact_files": 110,
+    "fixture": "Synthetic FP-POS-1",
+    "verification": {
+        "postgresql_migrate_seed": "passed",
+        "reconciliation_tests": 1,
+        "reconciliation_assertions": 16,
+        "original_day_balances": "passed",
+        "original_plus_reversal_net": "passed",
+        "later_day_reversal_reporting": "passed",
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "limitations": [
+        "Restricted synthetic evidence only; ordinary generation remains disabled.",
+        "Policy-driven lending/savings and direct dependency declaration remain outstanding."
+    ]
+}

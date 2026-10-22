@@ -1,0 +1,29 @@
+{
+    "layout_preset": "business-sidebar@1.0.0",
+    "scope": "restricted_synthetic_regeneration",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:20:10+07:00",
+    "command": "php artisan test tests/Feature/RenderLayoutPresetFixtureTest.php tests/Unit/LayoutPresetRegistryTest.php",
+    "artifact": {
+        "independent_generations": 2,
+        "files_per_generation": 101,
+        "comparison": "relative_path_and_sha256",
+        "mismatches": 0,
+        "generation_manifest_sha256": "6c81b99cd09f01ffbe911010a45a3be39a3b971638cad5e30952d1d91c4e6639",
+        "dotfiles_included": true
+    },
+    "preservation": {
+        "scenario": "nested pre-existing manual file",
+        "result": "generation_rejected_without_mutation"
+    },
+    "observed": [
+        "Independent clean-output generations produced identical paths and bytes.",
+        "The output guard detected nested content before writing generated files.",
+        "The pre-existing manual file retained its exact contents after rejection.",
+        "The generated layout remained restricted and its ordinary selection stayed disabled."
+    ],
+    "limitations": [
+        "This evidence covers deterministic clean-output generation and refusal to overwrite existing content; it is not a baseline/current/candidate merge implementation.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

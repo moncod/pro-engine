@@ -1,0 +1,31 @@
+{
+    "status": "passed",
+    "scope": "restricted_capability_output_split",
+    "artifacts": {
+        "monetary_operations": {
+            "revision": "2886a262be782f4087a7e60370a4deef4018c7eeb2e4777ff6f0b53fb1c03e98",
+            "files": 103,
+            "tests": 6,
+            "assertions": 26,
+            "excluded": "accounting_ledger"
+        },
+        "accounting_ledger": {
+            "revision": "b2b19aecb399e5120c6b5c1372f0c0967df40a95e26caa4f64e7b5e813f73950",
+            "files": 103,
+            "tests": 6,
+            "assertions": 37,
+            "excluded": "monetary_operations_pos"
+        }
+    },
+    "verification": {
+        "strict_composer_validation": "passed",
+        "locked_install": "passed",
+        "postgresql_migrate_seed": "passed",
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "promotion": "not_promoted",
+    "remaining": [
+        "Capability-specific API and user-interface contracts are not yet present."
+    ]
+}

@@ -1,0 +1,129 @@
+name: tor2build-release
+
+x-app: &app
+    image: ${TOR2BUILD_API_IMAGE:-tor2build-api:rc}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+        - /tmp:size=128m,noexec,nosuid
+        - /var/www/html/storage/framework:size=128m,nosuid
+        - /var/www/html/bootstrap/cache:size=16m,nosuid
+    environment: &app-environment
+        APP_NAME: TOR2Build
+        APP_ENV: production
+        APP_DEBUG: 'false'
+        APP_URL: ${APP_URL:?set APP_URL to the authorized HTTPS origin}
+        APP_KEY_FILE: /run/secrets/app_key
+        LOG_CHANNEL: stderr
+        DB_CONNECTION: pgsql
+        DB_HOST: ${DB_HOST:?set managed PostgreSQL host}
+        DB_PORT: ${DB_PORT:-5432}
+        DB_DATABASE: ${DB_DATABASE:-tor2build}
+        DB_USERNAME: ${DB_USERNAME:?set scoped database user}
+        DB_PASSWORD_FILE: /run/secrets/db_password
+        REDIS_HOST: ${REDIS_HOST:?set managed Redis host}
+        REDIS_PORT: ${REDIS_PORT:-6379}
+        REDIS_PASSWORD_FILE: /run/secrets/redis_password
+        CACHE_STORE: redis
+        QUEUE_CONNECTION: redis
+        SESSION_DRIVER: database
+        SESSION_SECURE_COOKIE: 'true'
+        SESSION_HTTP_ONLY: 'true'
+        SESSION_SAME_SITE: lax
+        SESSION_DOMAIN: ${SESSION_DOMAIN:-}
+        SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:?set exact builder host}
+        CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+        TRUSTED_PROXIES: ${TRUSTED_PROXIES:?set exact load-balancer CIDRs}
+        FILESYSTEM_DISK: s3
+        PRIVATE_FILESYSTEM_DRIVER: s3
+        AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:?set private object-store region}
+        AWS_BUCKET: ${AWS_BUCKET:?set private bucket}
+        AWS_ENDPOINT: ${AWS_ENDPOINT:-}
+        AWS_USE_PATH_STYLE_ENDPOINT: ${AWS_USE_PATH_STYLE_ENDPOINT:-false}
+        AWS_ACCESS_KEY_ID_FILE: /run/secrets/aws_access_key_id
+        AWS_SECRET_ACCESS_KEY_FILE: /run/secrets/aws_secret_access_key
+        DOCUMENT_WORKER_URL: http://document-worker:8101
+        DOCUMENT_WORKER_TOKEN_FILE: /run/secrets/document_worker_token
+        BUILD_WORKER_URL: http://build-worker:8201
+        BUILD_WORKER_TOKEN_FILE: /run/secrets/build_worker_token
+        OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+    secrets:
+        [
+            app_key,
+            db_password,
+            redis_password,
+            aws_access_key_id,
+            aws_secret_access_key,
+            document_worker_token,
+            build_worker_token,
+            openai_api_key,
+        ]
+    security_opt: [no-new-privileges:true]
+
+services:
+    app:
+        <<: *app
+        ports: ['127.0.0.1:${APP_PORT:-8080}:8080']
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'php',
+                    '-r',
+                    '$$c=@file_get_contents("http://127.0.0.1:8080/api/health/ready"); exit($$c===false?1:0);',
+                ]
+            interval: 15s
+            timeout: 5s
+            retries: 8
+
+    queue:
+        <<: *app
+        command:
+            [
+                'php',
+                'artisan',
+                'queue:work',
+                'redis',
+                '--sleep=1',
+                '--tries=3',
+                '--timeout=900',
+                '--max-time=3600',
+            ]
+        stop_grace_period: 16m
+
+    scheduler:
+        <<: *app
+        command: ['php', 'artisan', 'schedule:work']
+
+    document-worker:
+        image: ${TOR2BUILD_DOCUMENT_WORKER_IMAGE:-tor2build-document-worker:rc}
+        restart: unless-stopped
+        read_only: true
+        tmpfs: ['/tmp:size=256m,noexec,nosuid']
+        environment:
+            DOCUMENT_WORKER_TOKEN_FILE: /run/secrets/document_worker_token
+        secrets: [document_worker_token]
+        security_opt: [no-new-privileges:true]
+
+    build-worker:
+        image: ${TOR2BUILD_BUILD_WORKER_IMAGE:-tor2build-build-worker:rc}
+        restart: unless-stopped
+        read_only: true
+        tmpfs: ['/tmp:size=64m,noexec,nosuid']
+        environment:
+            BUILD_WORKER_TOKEN_FILE: /run/secrets/build_worker_token
+            E2B_API_KEY_FILE: /run/secrets/e2b_api_key
+            E2B_TEMPLATE: ${E2B_TEMPLATE:?set verified E2B template ID}
+        secrets: [build_worker_token, e2b_api_key]
+        security_opt: [no-new-privileges:true]
+
+secrets:
+    app_key: { external: true }
+    db_password: { external: true }
+    redis_password: { external: true }
+    aws_access_key_id: { external: true }
+    aws_secret_access_key: { external: true }
+    document_worker_token: { external: true }
+    build_worker_token: { external: true }
+    openai_api_key: { external: true }
+    e2b_api_key: { external: true }

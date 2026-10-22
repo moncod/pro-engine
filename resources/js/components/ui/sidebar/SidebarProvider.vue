@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { HTMLAttributes, Ref } from "vue"
-import { defaultDocument, useEventListener, useMediaQuery, useVModel } from "@vueuse/core"
+import { useEventListener, useMediaQuery, useVModel } from "@vueuse/core"
 import { TooltipProvider } from "reka-ui"
-import { computed, ref } from "vue"
+import { computed, onMounted, ref } from "vue"
 import { cn } from "@/lib/utils"
 import { provideSidebarContext, SIDEBAR_COOKIE_MAX_AGE, SIDEBAR_COOKIE_NAME, SIDEBAR_KEYBOARD_SHORTCUT, SIDEBAR_WIDTH, SIDEBAR_WIDTH_ICON } from "./utils"
 
@@ -11,7 +11,9 @@ const props = withDefaults(defineProps<{
   open?: boolean
   class?: HTMLAttributes["class"]
 }>(), {
-  defaultOpen: !defaultDocument?.cookie.includes(`${SIDEBAR_COOKIE_NAME}=false`),
+  // Keep the server and the client's first hydration render identical. The
+  // persisted browser preference is applied immediately after mount.
+  defaultOpen: true,
   open: undefined,
 })
 
@@ -19,13 +21,22 @@ const emits = defineEmits<{
   "update:open": [open: boolean]
 }>()
 
-const isMobile = useMediaQuery("(max-width: 768px)")
+const mediaIsMobile = useMediaQuery("(max-width: 768px)")
+const hydrated = ref(false)
+const isMobile = computed(() => hydrated.value && mediaIsMobile.value)
 const openMobile = ref(false)
 
 const open = useVModel(props, "open", emits, {
   defaultValue: props.defaultOpen ?? false,
   passive: (props.open === undefined) as false,
 }) as Ref<boolean>
+
+onMounted(() => {
+  if (props.open === undefined && document.cookie.includes(`${SIDEBAR_COOKIE_NAME}=false`)) {
+    open.value = false
+  }
+  hydrated.value = true
+})
 
 function setOpen(value: boolean) {
   open.value = value // emits('update:open', value)

@@ -1,0 +1,98 @@
+{
+    "$schema": "./manifest.schema.json",
+    "id": "business-web-laravel-vue-pg",
+    "display_name": "Business Clean",
+    "version": "0.1.2",
+    "lifecycle": "supported",
+    "project_spec": ">=1.0.0 <2.0.0",
+    "application_family": "business-web",
+    "platforms": ["responsive-web"],
+    "languages": ["en", "km"],
+    "stack": {
+        "php": ">=8.4.1 <8.6",
+        "laravel": "13.x",
+        "node": "24.x",
+        "vue": "3.5.x",
+        "typescript": "5.x",
+        "postgresql": "17.x",
+        "openapi": "3.1.0"
+    },
+    "capabilities": {
+        "session_authentication": "template_verified",
+        "role_permissions": "template_verified",
+        "province_scoping": "template_verified",
+        "asset_crud": "template_verified",
+        "filtering_pagination": "template_verified",
+        "khmer_ui": "template_verified",
+        "gis": "unsupported",
+        "flutter": "unsupported",
+        "offline_sync": "unsupported",
+        "accounting_rules": "ai_task_required",
+        "legacy_migration": "unsupported"
+    },
+    "entities": {
+        "supported_types": [
+            "uuid",
+            "string",
+            "text",
+            "integer",
+            "decimal",
+            "boolean",
+            "date",
+            "datetime",
+            "enum"
+        ],
+        "relationships": ["belongs_to", "has_many"],
+        "limits": { "entities": 20, "fields_per_entity": 40, "enum_values": 30 }
+    },
+    "modules": {
+        "auth": [],
+        "provinces": ["auth"],
+        "assets": ["auth", "provinces"]
+    },
+    "permission_patterns": ["role_based", "province_scoped"],
+    "design_tokens": {
+        "color_primary": "#087f5b",
+        "color_danger": "#b91c1c",
+        "font_sans": "Noto Sans Khmer, system-ui, sans-serif",
+        "radius": "0.5rem"
+    },
+    "rendering": {
+        "engine": "structured-php",
+        "stable_order": "lexicographic_path",
+        "line_endings": "lf",
+        "metadata_exceptions": []
+    },
+    "allowed_paths": [
+        "backend/**",
+        "web/**",
+        "README.md",
+        "LICENSES.md",
+        "generation-manifest.json"
+    ],
+    "forbidden_paths": [
+        ".env",
+        "**/.env",
+        "**/vendor/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/storage/logs/**"
+    ],
+    "verification_commands": [
+        "cd backend && composer install --no-interaction --prefer-dist",
+        "cd backend && php artisan migrate:fresh --seed --force",
+        "cd backend && php artisan test",
+        "cd web && npm ci",
+        "cd web && npm run typecheck",
+        "cd web && npm test",
+        "cd web && npm run build"
+    ],
+    "live_verification": {
+        "status": "passed",
+        "required_phase": "P10",
+        "ordinary_generation_enabled": true,
+        "maintainer_fixture_only": false,
+        "verified_at": "2026-10-20T11:01:40Z",
+        "evidence": "./p10-evidence.json"
+    }
+}

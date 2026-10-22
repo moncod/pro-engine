@@ -1,0 +1,26 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "maintained_ordinary_project_generation_and_export",
+    "status": "passed",
+    "verified_at": "2026-10-21T15:30:00+07:00",
+    "candidate_artifact_revision": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+    "verification": {
+        "test": "tests/Feature/GenerationWorkflowTest.php",
+        "scenario": "ordinary generation and portable export apply the exact approved top navigation layout",
+        "generation_mode": "ordinary",
+        "approved_binding": "web_portal/top-navigation@1.0.0",
+        "base_archive": "passed",
+        "portable_export": "passed",
+        "export_status": "verified",
+        "manifest_binding": "matched",
+        "versioned_shell_bytes": "matched"
+    },
+    "observed": [
+        "The planner accepted the exact supported layout binding from the approved immutable project snapshot without maintainer mode.",
+        "The ordinary base archive contained the exact versioned TopNavigationShell source and an AppLayout wired to that shell.",
+        "The verified portable source export retained the exact shell bytes and the same layout metadata as the generation run manifest."
+    ],
+    "limitations": [
+        "Preset-level promotion does not certify project-specific generated business behavior; each project still requires its own verification and conformance result."
+    ]
+}

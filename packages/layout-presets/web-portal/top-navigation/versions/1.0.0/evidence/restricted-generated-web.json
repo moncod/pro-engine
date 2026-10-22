@@ -1,0 +1,31 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "restricted_generated_web",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:51:18+07:00",
+    "artifact_revision": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+    "layout_wrapper_sha256": "73f3007e5df28e3a1d1a52ad95fbe9a0a7402c7d1bb1b1338ac8aef500c94949",
+    "environment": {
+        "dependency_install": "npm ci from the generated package-lock.json",
+        "node_dependencies": 212,
+        "audit_vulnerabilities": 0
+    },
+    "artifact": {
+        "materialized_files": 101,
+        "manifest_listed_files": 100,
+        "typecheck": "passed",
+        "tests_passed": 1,
+        "production_build": "passed",
+        "modules_transformed": 662
+    },
+    "observed": [
+        "The restricted renderer materialized the exact versioned Top Navigation sources into the generated application.",
+        "The generated web application, including the responsive overflow fix, installed only its locked dependencies and passed TypeScript validation.",
+        "The generated web test suite and production build completed successfully.",
+        "The generated manifest continued to identify draft restricted validation with overall evidence not run."
+    ],
+    "limitations": [
+        "This evidence covers generated web typecheck, tests, and production build; browser viewport, authorization integration, regeneration, backend full-suite, and independent archive evidence remain not run.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

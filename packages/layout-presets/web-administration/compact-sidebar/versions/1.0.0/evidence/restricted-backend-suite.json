@@ -1,0 +1,35 @@
+{
+    "layout_preset": "compact-sidebar@1.0.0",
+    "scope": "restricted_generated_backend_full_suite",
+    "status": "passed",
+    "verified_at": "2026-10-21T13:23:00+07:00",
+    "artifact_revision": "1e0a754634e27341e9159d3e660d4aaed9ee9c59e0422a417d5b60ddedbee3f2",
+    "command": "php artisan test --display-warnings",
+    "environment": {
+        "dependency_install": "official composer:2 container using the generated composer.lock on tor2build-dependency-egress",
+        "test_runtime": "host PHP 8.4 with pcntl, pdo_pgsql, and redis",
+        "database": "fresh dedicated compact_sidebar_c7 database on PostgreSQL 17",
+        "queue": "local Redis 8.2 via predis"
+    },
+    "tests": {
+        "passed": 13,
+        "failed": 0,
+        "assertions": 100,
+        "warnings": 0
+    },
+    "coverage": [
+        "Province-scoped asset API authorization, validation, creation, reads, filters, and pagination.",
+        "Compact Sidebar guest/staff role context and protected Inertia navigation.",
+        "Redis queue, Horizon, scheduler, Pulse, and dashboard permission contracts.",
+        "Database sessions, active/inactive login, redacted audits, privileged MFA, and single-use recovery codes."
+    ],
+    "observed": [
+        "The first run correctly failed because the disposable environment selected the sync queue instead of the generated Redis contract.",
+        "After correcting only the isolated environment to the generated Redis/Predis configuration, the entire suite passed without warnings.",
+        "No generated source, dependency lock, or test expectation was changed to obtain the passing result."
+    ],
+    "limitations": [
+        "This full-suite result covers the exact restricted synthetic backend artifact and does not authorize ordinary selection or preset promotion.",
+        "Regeneration and independently extracted portable source evidence remain separate gates."
+    ]
+}

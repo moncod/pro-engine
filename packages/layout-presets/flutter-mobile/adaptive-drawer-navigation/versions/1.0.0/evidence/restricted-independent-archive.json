@@ -1,0 +1,40 @@
+{
+    "layout_preset": "adaptive-drawer-navigation@1.0.0",
+    "scope": "restricted_independent_source_archive_install",
+    "status": "passed",
+    "verified_at": "2026-10-21T15:31:00+07:00",
+    "artifact_revision": "35587b03b2df3cef73eedc3e95456cfabf7cda4ab5c95e69b59acf6cb5f23ffd",
+    "source_archive": {
+        "sha256": "ddc6cc742465b0d82038764ad7bd81d1ba0b10b9ecc7931011604258a93af6d3",
+        "bytes": 284798,
+        "materialized_files": 187,
+        "independent_extract": true,
+        "locked_install": "passed"
+    },
+    "backend": {
+        "postgresql_migrate_and_seed": "passed",
+        "tests": 16,
+        "assertions": 119,
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "web": {
+        "typecheck": "passed",
+        "tests": 1,
+        "production_build": "passed",
+        "npm_audit_vulnerabilities": 0
+    },
+    "mobile": {
+        "analysis": "passed",
+        "tests": 10,
+        "android_debug_apk_sha256": "9784c77f28c32ee7cff9dbfe9b859732b168c9007d3d72c92c96b9683176715e",
+        "android_debug_apk_bytes": 167683485,
+        "ios_simulator_runner_sha256": "03f4cc031e0f3aa8d768f7693450b3bff1b77f43e32a2dfb2a28ccb1685f32f7",
+        "ios_simulator_runner_bytes": 106136
+    },
+    "limitations": [
+        "This is restricted synthetic validation, not production certification.",
+        "The iOS build is unsigned simulator evidence; physical-device and signed-release runtime remain unverified.",
+        "This evidence does not authorize ordinary selection or preset promotion."
+    ]
+}

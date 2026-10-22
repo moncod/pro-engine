@@ -1,0 +1,28 @@
+{
+    "name": "tor2build-generated-business-web",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "typecheck": "vue-tsc --noEmit",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@inertiajs/vue3": "3.9.1",
+        "axios": "1.20.0",
+        "pinia": "4.1.0",
+        "vue": "3.5.44",
+        "vue-i18n": "11.4.16"
+    },
+    "devDependencies": {
+        "@types/node": "24.10.1",
+        "@vitejs/plugin-vue": "6.0.4",
+        "@vue/test-utils": "2.4.6",
+        "jsdom": "27.2.0",
+        "typescript": "5.9.3",
+        "vite": "^8.3.4",
+        "vitest": "5.0.5",
+        "vue-tsc": "3.2.2"
+    }
+}

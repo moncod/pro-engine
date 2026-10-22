@@ -1,0 +1,23 @@
+:root {
+    --bs-color-canvas: #f6f8fb;
+    --bs-color-surface: #fff;
+    --bs-color-surface-muted: #f0f4f7;
+    --bs-color-text: #17201c;
+    --bs-color-text-muted: #607069;
+    --bs-color-border: #d8e1dc;
+    --bs-color-brand: #087f5b;
+    --bs-color-brand-strong: #066549;
+    --bs-color-brand-soft: #e8f6f1;
+    --bs-color-focus: #34d399;
+    --bs-color-danger: #b42318;
+    --bs-radius-control: 0.625rem;
+    --bs-radius-card: 0.875rem;
+    --bs-space-control: 0.75rem;
+    --bs-space-panel: 1rem;
+    --bs-space-page: clamp(1rem, 3vw, 2rem);
+    --bs-size-sidebar-expanded: 17rem;
+    --bs-size-sidebar-collapsed: 4.5rem;
+    --bs-size-topbar: 4rem;
+    --bs-size-content-max: 90rem;
+    --bs-shadow-raised: 0 12px 30px rgb(18 54 39 / 8%);
+}

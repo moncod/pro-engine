@@ -1,0 +1,9 @@
+{
+    "extends": "../../../../../../tsconfig.json",
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.vue",
+        "fixtures/synthetic-preview/**/*.ts",
+        "fixtures/synthetic-preview/**/*.vue"
+    ]
+}

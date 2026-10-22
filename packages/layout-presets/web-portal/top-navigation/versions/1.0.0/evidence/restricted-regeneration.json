@@ -1,0 +1,30 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "restricted_synthetic_regeneration",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:51:18+07:00",
+    "command": "php artisan test tests/Feature/RenderLayoutPresetFixtureTest.php tests/Unit/LayoutPresetRegistryTest.php",
+    "artifact": {
+        "independent_generations": 2,
+        "files_per_generation": 101,
+        "comparison": "relative_path_and_sha256",
+        "mismatches": 0,
+        "generation_manifest_sha256": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+        "dotfiles_included": true
+    },
+    "preservation": {
+        "scenario": "nested pre-existing manual file",
+        "result": "generation_rejected_without_mutation"
+    },
+    "observed": [
+        "Independent clean-output generations produced identical paths and bytes.",
+        "The output guard detected nested content before writing generated files.",
+        "The pre-existing manual file retained its exact contents after rejection.",
+        "The fixed generated revision passed locked dependency installation, TypeScript, its web test, and production build.",
+        "The generated layout remained restricted and ordinary selection stayed disabled."
+    ],
+    "limitations": [
+        "This evidence covers deterministic clean-output generation and refusal to overwrite existing content; it is not a baseline/current/candidate merge implementation.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

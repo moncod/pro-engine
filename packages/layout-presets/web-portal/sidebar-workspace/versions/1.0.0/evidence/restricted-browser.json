@@ -1,0 +1,29 @@
+{
+    "layout_preset": "sidebar-workspace@1.0.0",
+    "scope": "restricted_synthetic_fixture",
+    "status": "passed",
+    "verified_at": "2026-10-21T14:10:00+07:00",
+    "artifact_revision": "7ec819873cb2802e15f50dd92b4bc933220133f532ac2e540757e703a27ba779",
+    "browser": "system Google Chrome via Playwright",
+    "tests": { "passed": 3, "failed": 0 },
+    "viewports": [
+        { "name": "desktop", "width": 1440, "height": 1000 },
+        { "name": "tablet", "width": 834, "height": 1112 },
+        { "name": "phone", "width": 390, "height": 844 }
+    ],
+    "verified_behaviors": [
+        "No horizontal document or body overflow before or after switching to Khmer.",
+        "Desktop and tablet start expanded and collapse without losing the active destination or page content.",
+        "Phone opens the controlled drawer, navigates to the list pattern, closes the drawer, and retains the selected destination.",
+        "Role-hidden navigation remains absent at every maintained viewport.",
+        "English and Khmer headings and synthetic-data disclosure render visibly."
+    ],
+    "visual_inspection": {
+        "status": "passed",
+        "screenshots": ["desktop.png", "tablet.png", "phone.png"],
+        "observed": "The full-page captures showed readable Khmer shaping and wrapping, aligned content, no clipping, usable cards and phone table, and clear expanded/collapsed/drawer controls."
+    },
+    "limitations": [
+        "This evidence covers the restricted synthetic fixture in headless Chrome; it does not authorize ordinary selection or certify project-specific business behavior."
+    ]
+}

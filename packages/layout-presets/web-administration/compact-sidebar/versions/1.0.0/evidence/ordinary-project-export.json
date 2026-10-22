@@ -1,0 +1,26 @@
+{
+    "layout_preset": "compact-sidebar@1.0.0",
+    "scope": "maintained_ordinary_project_generation_and_export",
+    "status": "passed",
+    "verified_at": "2026-10-21T13:45:00+07:00",
+    "candidate_artifact_revision": "1e0a754634e27341e9159d3e660d4aaed9ee9c59e0422a417d5b60ddedbee3f2",
+    "verification": {
+        "test": "tests/Feature/GenerationWorkflowTest.php",
+        "scenario": "ordinary generation and portable export apply the exact approved compact sidebar layout",
+        "generation_mode": "ordinary",
+        "approved_binding": "web_administration/compact-sidebar@1.0.0",
+        "base_archive": "passed",
+        "portable_export": "passed",
+        "export_status": "verified",
+        "manifest_binding": "matched",
+        "versioned_shell_bytes": "matched"
+    },
+    "observed": [
+        "The project specification accepted an exact Compact Sidebar administration-surface selection.",
+        "The planner accepted the supported binding from the approved immutable snapshot without maintainer mode.",
+        "The ordinary base archive and verified portable export retained the exact versioned CompactSidebarShell source and layout metadata."
+    ],
+    "limitations": [
+        "Preset-level promotion does not certify project-specific generated business behavior; each project still requires its own verification and conformance result."
+    ]
+}

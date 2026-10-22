@@ -1,0 +1,298 @@
+openapi: 3.1.0
+info:
+    title: TOR2Build control API
+    version: 0.1.0
+    description: Builder control-plane API. Generated projects have separate contracts.
+servers:
+    - url: /api
+paths:
+    /health/live:
+        get:
+            operationId: healthLive
+            security: []
+            responses:
+                '200': { description: Process is live }
+    /health/ready:
+        get:
+            operationId: healthReady
+            security: []
+            responses:
+                '200': { description: Required local dependencies are ready }
+                '503': { description: A required dependency is unavailable }
+    /user:
+        get:
+            operationId: currentUser
+            responses:
+                '200': { description: Authenticated user }
+                '401': { $ref: '#/components/responses/Unauthenticated' }
+    /projects:
+        get:
+            operationId: listProjects
+            responses:
+                '200':
+                    {
+                        description: Projects visible to the authenticated member,
+                    }
+        post:
+            operationId: createProject
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [workspace_id, name]
+                            properties:
+                                workspace_id: { type: string, format: uuid }
+                                name: { type: string, maxLength: 160 }
+                                description:
+                                    { type: [string, 'null'], maxLength: 2000 }
+            responses:
+                '201':
+                    { description: Project created in an authorized workspace }
+                '422': { $ref: '#/components/responses/ValidationFailed' }
+    /projects/{project}/requirements:
+        post:
+            operationId: createRequirement
+            parameters:
+                - {
+                      name: project,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            responses:
+                '201':
+                    {
+                        description: Evidence-ready requirement identity and revision created,
+                    }
+                '403': { description: Membership lacks Editor capability }
+    /projects/{project}/assistant:
+        post:
+            operationId: requestContextualAssistance
+            description: >-
+                Returns a bounded, evidence-grounded explanation, missing-information
+                review, or wording proposal. A proposal is never applied automatically.
+            parameters:
+                - {
+                      name: project,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ContextualAssistantRequest'
+            responses:
+                '200':
+                    description: Grounded assistance and conservative usage status
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ContextualAssistantResponse'
+                '404': { description: Project is not visible to the caller }
+                '422': { $ref: '#/components/responses/ValidationFailed' }
+    /projects/{project}/activity:
+        get:
+            operationId: listProjectActivity
+            parameters:
+                - {
+                      name: project,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+                - { name: cursor, in: query, schema: { type: string } }
+                - {
+                      name: limit,
+                      in: query,
+                      schema:
+                          {
+                              type: integer,
+                              minimum: 10,
+                              maximum: 50,
+                              default: 25,
+                          },
+                  }
+            responses:
+                '200':
+                    {
+                        description: Tenant-scoped cursor-paginated audit activity,
+                    }
+                '404': { description: Project is not visible to the caller }
+    /notifications:
+        get:
+            operationId: listNotifications
+            responses:
+                '200':
+                    {
+                        description: Notifications belonging to the authenticated user,
+                    }
+    /notifications/read:
+        put:
+            operationId: markAllNotificationsRead
+            responses:
+                '200': { description: All caller notifications marked read }
+    /notifications/{notification}/read:
+        put:
+            operationId: markNotificationRead
+            parameters:
+                - {
+                      name: notification,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            responses:
+                '200': { description: Caller-owned notification marked read }
+                '404': { description: Notification is not owned by the caller }
+    /projects/{project}/specifications/approve:
+        post:
+            operationId: approveProjectSpec
+            parameters:
+                - {
+                      name: project,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            responses:
+                '201': { description: Immutable ProjectSpec snapshot approved }
+                '403': { description: Membership lacks Reviewer capability }
+                '422': { description: Approval blockers or invalid ProjectSpec }
+    /workspaces/{workspace}/members:
+        get:
+            operationId: listWorkspaceMembers
+            parameters:
+                - {
+                      name: workspace,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            responses:
+                '200': { description: Workspace-scoped member list }
+                '404': { description: Workspace is not visible to the caller }
+        post:
+            operationId: setWorkspaceMemberRoles
+            parameters:
+                - {
+                      name: workspace,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            responses:
+                '200': { description: Existing membership roles updated }
+                '201': { description: Existing account added to workspace }
+                '403': { description: Owner capability required }
+    /projects/{project}/artifacts/{artifact}:
+        get:
+            operationId: downloadPrivateArtifact
+            parameters:
+                - {
+                      name: project,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+                - {
+                      name: artifact,
+                      in: path,
+                      required: true,
+                      schema: { type: string, format: uuid },
+                  }
+            responses:
+                '200': { description: Authorized private artifact stream }
+                '404':
+                    {
+                        description: Missing,
+                        unavailable,
+                        or cross-tenant artifact,
+                    }
+components:
+    securitySchemes:
+        sanctumSession:
+            type: apiKey
+            in: cookie
+            name: tor2build_session
+            description: Stateful first-party session with CSRF protection.
+    schemas:
+        ContextualAssistantRequest:
+            type: object
+            additionalProperties: false
+            required: [action, language]
+            properties:
+                action:
+                    type: string
+                    enum: [explain, find_missing, improve_wording]
+                language: { type: string, enum: [en, km] }
+                question: { type: [string, 'null'], maxLength: 1000 }
+                requirement_id:
+                    description: Required when action is improve_wording.
+                    type: [string, 'null']
+                    format: uuid
+        ContextualAssistantResponse:
+            type: object
+            required: [data, meta]
+            properties:
+                data:
+                    type: object
+                    required: [answer, assumptions, references, proposed_change]
+                    properties:
+                        answer: { type: string }
+                        assumptions:
+                            type: array
+                            items: { type: string }
+                        references:
+                            type: array
+                            items:
+                                type: object
+                                required:
+                                    [requirement_code, source_segment_id, quote]
+                                properties:
+                                    requirement_code: { type: [string, 'null'] }
+                                    source_segment_id:
+                                        { type: [string, 'null'], format: uuid }
+                                    quote: { type: [string, 'null'] }
+                        proposed_change:
+                            type: [object, 'null']
+                            description: Reviewable draft only; never persisted by this endpoint.
+                meta:
+                    type: object
+                    required: [request_id, cost_status]
+                    properties:
+                        request_id: { type: string, format: uuid }
+                        cost_status: { type: string, enum: [measured, unknown] }
+        Error:
+            type: object
+            required: [error]
+            properties:
+                error:
+                    type: object
+                    required: [code, message, request_id]
+                    properties:
+                        code: { type: string }
+                        message: { type: string }
+                        details: { type: [object, 'null'] }
+                        request_id: { type: string, format: uuid }
+    responses:
+        Unauthenticated:
+            description: No valid session
+            content:
+                {
+                    application/json:
+                        { schema: { $ref: '#/components/schemas/Error' } },
+                }
+        ValidationFailed:
+            description: Invalid or unauthorized input
+            content:
+                {
+                    application/json:
+                        { schema: { $ref: '#/components/schemas/Error' } },
+                }
+security:
+    - sanctumSession: []

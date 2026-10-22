@@ -1,0 +1,40 @@
+{
+    "$schema": "../../../../manifest.schema.json",
+    "id": "adaptive-bottom-navigation",
+    "display_name": "Adaptive Bottom Navigation",
+    "version": "1.0.0",
+    "surface": "flutter_mobile",
+    "target": "mobile",
+    "lifecycle": "supported",
+    "selection": {
+        "ordinary_enabled": true,
+        "restricted_validation_only": false
+    },
+    "renderer": {
+        "status": "implemented",
+        "binding": "App\\Domain\\Generation\\AdaptiveBottomNavigationLayoutRenderer"
+    },
+    "compatibility": {
+        "standard_profiles": ["tor2build-standard@1.0.0"],
+        "application_presets": ["business-web-laravel-vue-pg@1.0.0"],
+        "required_capabilities": ["flutter_mobile"]
+    },
+    "languages": ["en", "km"],
+    "page_patterns": ["dashboard", "list", "form", "detail"],
+    "intended_viewports": ["phone", "tablet", "desktop"],
+    "navigation": {
+        "mode": "adaptive_bottom_navigation",
+        "desktop_behavior": "navigation_rail",
+        "narrow_behavior": "bottom_navigation",
+        "preserve_destination_state": true
+    },
+    "evidence": {
+        "status": "passed",
+        "artifact_revision": "be1371e20872f945a993db61eb92988880fbe68b19ca4118c9509f4828e3e604",
+        "verified_at": "2026-10-21T17:00:00+07:00"
+    },
+    "limitations": [
+        "Physical-device and signed-release runtime remain unverified; current platform evidence is Android debug and unsigned iOS simulator output.",
+        "Offline synchronization transport remains an application-domain integration behind the verified encrypted local store and SyncTransport boundary."
+    ]
+}

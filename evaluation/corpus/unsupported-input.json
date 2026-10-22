@@ -1,0 +1,21 @@
+{
+    "id": "unsupported-and-unreadable-v1",
+    "cases": [
+        {
+            "kind": "scan_only_pdf",
+            "expected_status": "correction_required",
+            "ocr_used": false,
+            "message": "no_readable_digital_text"
+        },
+        {
+            "kind": "unsafe_docx",
+            "expected_status": "rejected",
+            "message": "unsafe archive path"
+        },
+        {
+            "kind": "unsupported_extension",
+            "expected_status": "rejected",
+            "message": "Only PDF and DOCX are supported"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "layout_preset": "adaptive-drawer-navigation@1.0.0",
+    "scope": "restricted_generated_flutter_drawer_foundation",
+    "status": "passed",
+    "verified_at": "2026-10-21T15:25:00+07:00",
+    "artifact_revision": "35587b03b2df3cef73eedc3e95456cfabf7cda4ab5c95e69b59acf6cb5f23ffd",
+    "artifact": {
+        "materialized_files": 187,
+        "manifest_listed_files": 186,
+        "mobile_files": 91,
+        "analysis": "passed",
+        "tests_passed": 10
+    },
+    "verified_behavior": [
+        "A narrow phone uses a grouped Material 3 navigation drawer.",
+        "A 1024-pixel window adapts to a labeled navigation rail.",
+        "Indexed destination state survives drawer and rail navigation changes.",
+        "Drawer destinations update between English and Khmer labels.",
+        "The renderer reuses the verified mobile authentication and offline foundation while recording only the selected drawer layout binding."
+    ],
+    "limitations": [
+        "Android and iOS platform builds and an independent archive install remain separate gates.",
+        "This evidence does not authorize ordinary selection or preset promotion."
+    ]
+}

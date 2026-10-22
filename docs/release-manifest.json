@@ -1,0 +1,74 @@
+{
+    "schema_version": "1",
+    "created_at": "2026-10-20T11:07:43Z",
+    "release": "tor2build-rc2-local",
+    "release_state": "locally_verified_source_images_stale",
+    "deployable": false,
+    "source_control": {
+        "status": "not_available",
+        "reason": "The supplied workspace is not a Git worktree. Lockfile and deployment-input hashes are recorded instead."
+    },
+    "current_source": {
+        "digest_schema": "sha256(path\\0mode\\0sha256(content)\\n)",
+        "file_count": 839,
+        "digest": "sha256:4f2851c8afa287ff86a842106950b402244f62c131f15253dc5f052c49c62fe0",
+        "matches_release_images": false,
+        "measured_at": "2026-10-20"
+    },
+    "api_image": {
+        "reference": "tor2build-api:rc2",
+        "image_id": "sha256:f1b6ef01e2b9296c3e5a62a3ca2c5969fa0a5281679aa779475a5860ef0d44f0",
+        "size_bytes": 405969837,
+        "built": true,
+        "http_liveness_verified": true,
+        "published": false,
+        "deployed_to_staging": false,
+        "deployed_to_production": false,
+        "source_digest": "sha256:365784e917d2d6f5b7a0e5db6d6f36e8d892dad2b4ff6daa313331395a93a39f",
+        "current_source_match": false
+    },
+    "document_worker_image": {
+        "reference": "tor2build-document-worker:rc2",
+        "image_id": "sha256:7e1a8711499601b71b407e4cd8aa19137715b25cbc58ba15824766d06016306f",
+        "size_bytes": 928056178,
+        "http_liveness_verified": true,
+        "source_digest": "sha256:365784e917d2d6f5b7a0e5db6d6f36e8d892dad2b4ff6daa313331395a93a39f",
+        "current_source_match": false,
+        "published": false
+    },
+    "build_worker_image": {
+        "reference": "tor2build-build-worker:rc2",
+        "image_id": "sha256:d44382eaf9ad106787308a9a74b5f3306a35a6a7a7addac1296498ee024ce51a",
+        "size_bytes": 306256902,
+        "http_liveness_verified": true,
+        "source_digest": "sha256:365784e917d2d6f5b7a0e5db6d6f36e8d892dad2b4ff6daa313331395a93a39f",
+        "current_source_match": false,
+        "published": false
+    },
+    "inputs": {
+        "composer.lock": "sha256:e32191233f051249e7787fe805adcb0929fac5aa8db9bbb46565a8e5a29a28c1",
+        "package-lock.json": "sha256:2e75e1c305b7b12b5afb27aa013e47b0f51fec8c5738645b8d246f4acdc9e8f0",
+        "services/document-worker/requirements.lock": "sha256:483e54891b8eb07e1ad74a6c7f7cb281ed9a2650d38d6905361fe07650d8627b",
+        "services/document-worker/Dockerfile": "sha256:368b553ae198dcaf4ee33f9b9c8be1c634f2f8d57915fe8cbbb81def577e7e6c",
+        "services/build-worker/package-lock.json": "sha256:cf7798880a255079358cda559f4f6c5d3625f5cbf5de414ab2bd729188342654",
+        "services/build-worker/Dockerfile": "sha256:67031e1a30fc51bb0f0ea664a702dd7a9be66f7612c6b20e1c4cbcc8ee0e4794",
+        "deploy/api/Dockerfile": "sha256:3700a159ba95c942f70773b2a9dbcfe0cacb4faf0df29fd09c45a40af493bed3",
+        "deploy/compose.release.yaml": "sha256:4cd3f34732e4e849ec5d550bdfe13a6b7635287bfe3bd3b01add4de92e8b866d",
+        ".dockerignore": "sha256:638354064b1e6cf0fda1114b862793a1a6098ba323158017e65a9bb314c5aa21"
+    },
+    "verification": {
+        "sqlite": "185 tests, 1084 assertions passed",
+        "postgresql": "173 tests, 1003 assertions passed on PostgreSQL 17",
+        "phpstan": "level 7, 0 errors with 512M analysis limit",
+        "frontend": "187 files formatted, 113 files linted, typecheck passed; the generated v1 production build passed locally and inside its clean export image build",
+        "document_worker": "5 tests passed with real LibreOffice conversion",
+        "build_worker": "7 tests passed in the latest unchanged-worker evidence",
+        "postgresql_restore_drill": "passed; 3 tables, 1 migration, 0 orphan projects",
+        "object_storage_restore_drill": "not_run_provider_not_selected",
+        "local_docker_sandbox_smoke": "passed_create_versions_network_isolation_cancel",
+        "business_clean_p10": "legacy 0.1.2 exact 50-file tree ee8bd72718ec8713017855f92a946a211d4ff8dd7f8aff2630025c9030b10e27 remains registered for existing approvals",
+        "tor2build_standard_v1": "default 1.0.0 exact 94-file tree 004c3d1d53ba208dc9150c7a046802ba716d6fc103da9ad045a1f829ace8b8d2 passed all thirteen promotion gates including Horizon/Pulse operational verification; source ZIP 2352543134a0c4968bf5d466012fe0b5fa076882922a7f3ca7f14738fcb97d80 passed clean isolated reinstall",
+        "full_generated_application_gate": "passed for TOR2Build Standard v1 general business web fixture; every customer application still requires artifact-specific verification",
+        "human_uat": "owner_waived_not_run_2026-10-20"
+    }
+}

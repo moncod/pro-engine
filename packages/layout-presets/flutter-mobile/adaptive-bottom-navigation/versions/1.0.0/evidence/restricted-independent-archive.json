@@ -1,0 +1,49 @@
+{
+    "layout_preset": "adaptive-bottom-navigation@1.0.0",
+    "scope": "restricted_independent_source_archive_install",
+    "status": "passed",
+    "verified_at": "2026-10-21T15:18:00+07:00",
+    "artifact_revision": "be1371e20872f945a993db61eb92988880fbe68b19ca4118c9509f4828e3e604",
+    "source_archive": {
+        "sha256": "9f52077b5affcae91f4f1c10dc02cabc82395529aad5a849c630ad60f323a44f",
+        "bytes": 284793,
+        "materialized_files": 187,
+        "safe_entries": true,
+        "independent_extract": true,
+        "locked_install": "passed"
+    },
+    "backend": {
+        "postgresql_migrate_and_seed": "passed",
+        "tests": 16,
+        "assertions": 119,
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "web": {
+        "typecheck": "passed",
+        "tests": 1,
+        "production_build": "passed",
+        "npm_audit_vulnerabilities": 0
+    },
+    "mobile": {
+        "analysis": "passed",
+        "tests": 10,
+        "android_debug_apk_sha256": "11d961bd67f6c61673cd4b0af4ad4a4829004108e9356d9775dc93b11362aeb5",
+        "android_debug_apk_bytes": 167683553,
+        "ios_simulator_runner_sha256": "03f4cc031e0f3aa8d768f7693450b3bff1b77f43e32a2dfb2a28ccb1685f32f7",
+        "ios_simulator_runner_bytes": 106136
+    },
+    "observed": [
+        "The exact restricted generated tree was archived, safety-checked, and extracted into a separate temporary installation directory.",
+        "Composer, npm, and Flutter dependencies installed from their committed lockfiles without copying a prepared dependency directory.",
+        "The extracted backend migrated and seeded a dedicated PostgreSQL database before its full suite and static gates ran.",
+        "The extracted Web application passed type checking, tests, and a production build.",
+        "The extracted Flutter application passed analysis and tests and built Android and iOS simulator artifacts.",
+        "Independent verification exposed and corrected generated route formatting and a mobile-controller static-analysis defect before this final run."
+    ],
+    "limitations": [
+        "This restricted archive is synthetic validation evidence, not an ordinary user export or production certification.",
+        "The iOS build is unsigned simulator evidence; physical-device and signed-release runtime remain unverified.",
+        "This evidence does not authorize ordinary selection or preset promotion."
+    ]
+}

@@ -1,0 +1,199 @@
+{
+    "fixture": "synthetic_maintainer_validation_only",
+    "snapshot_id": "20000000-0000-4000-8000-000000000001",
+    "snapshot_hash": "1aef0523cfbc18a6b62dd30ffdb7d9d63366ee514b79ab3a53833d19654218f7",
+    "technical_contract_approval_id": "20000000-0000-4000-8000-000000000002",
+    "project": {
+        "id": "20000000-0000-4000-8000-000000000003",
+        "name": "IAM Lite Asset Register",
+        "slug": "iam-lite-assets"
+    },
+    "ui_configuration": {
+        "layout": "top-navigation",
+        "primary_color": "#087f5b",
+        "brand_name": "IAM Lite Asset Register",
+        "logo": null,
+        "appearance": "light",
+        "density": "comfortable",
+        "languages": ["en", "km"]
+    },
+    "generation_configuration": {
+        "standard_profile": {
+            "id": "business-clean-legacy",
+            "version": "0.1.2"
+        },
+        "capabilities": [
+            {
+                "name": "web_application",
+                "state": "enabled",
+                "reason": "Synthetic web validation fixture.",
+                "requirement_references": ["FR-001", "FR-002", "FR-003"]
+            },
+            {
+                "name": "flutter_mobile",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "monetary_operations",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "accounting_ledger",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "savings_lending",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "lig_tenancy",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "offline_sync",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "maps_gis",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "advanced_search",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "reports_exports",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            },
+            {
+                "name": "file_media",
+                "state": "not_applicable",
+                "reason": "Not required by this fixture.",
+                "requirement_references": []
+            }
+        ],
+        "architecture": {
+            "style": "modular_monolith",
+            "platforms": ["responsive_web"]
+        },
+        "toolchain": {
+            "php": "8.4.1",
+            "laravel": "13.37.0",
+            "node": "24.11.0",
+            "vue": "3.5.22",
+            "typescript": "5.9.3",
+            "postgresql": "17.6",
+            "redis": "8.2"
+        },
+        "ui_preset": { "id": "business-clean", "version": "0.1.2" },
+        "languages": { "interface": ["en", "km"], "documents": ["en", "km"] },
+        "business_timezone": "Asia/Phnom_Penh",
+        "authorization": {
+            "permission_model": "province_scoped",
+            "data_scope": "province"
+        },
+        "financial_policy": null,
+        "synchronization_policy": null,
+        "required_documentation": [
+            "srs",
+            "architecture",
+            "erd",
+            "openapi",
+            "deployment",
+            "user_guide",
+            "test_results",
+            "conformance"
+        ],
+        "required_exports": ["source_zip", "markdown", "docx", "pdf"],
+        "approved_deviations": [],
+        "exclusions": []
+    },
+    "language": "en",
+    "modules": ["auth", "provinces", "assets"],
+    "permission_model": "province_scoped",
+    "roles": ["admin", "staff"],
+    "requirements": [
+        {
+            "id": "20000000-0000-4000-8000-000000000101",
+            "code": "FR-001",
+            "implementation": "template:province_scope",
+            "statement": "Authenticated staff can list assets in their province.",
+            "acceptance_criteria": [
+                "A staff account cannot read an asset belonging to another province through the API."
+            ]
+        },
+        {
+            "id": "20000000-0000-4000-8000-000000000102",
+            "code": "FR-002",
+            "implementation": "template:asset_crud",
+            "statement": "Authorized staff can create and edit an asset.",
+            "acceptance_criteria": [
+                "Invalid asset data returns field validation errors.",
+                "A valid asset can be created and read."
+            ]
+        },
+        {
+            "id": "20000000-0000-4000-8000-000000000103",
+            "code": "FR-003",
+            "implementation": "template:filter_pagination",
+            "statement": "Asset lists support filtering and pagination.",
+            "acceptance_criteria": [
+                "The API filters by name or asset code and returns pagination metadata."
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "name": "Province",
+            "table": "provinces",
+            "fields": [
+                { "name": "name", "type": "string", "nullable": false },
+                {
+                    "name": "code",
+                    "type": "string",
+                    "nullable": false,
+                    "unique": true
+                }
+            ]
+        },
+        {
+            "name": "Asset",
+            "table": "assets",
+            "fields": [
+                {
+                    "name": "province_id",
+                    "type": "uuid",
+                    "nullable": false,
+                    "relation": { "type": "belongs_to", "target": "Province" }
+                },
+                {
+                    "name": "asset_code",
+                    "type": "string",
+                    "nullable": false,
+                    "unique": true
+                },
+                { "name": "name", "type": "string", "nullable": false },
+                { "name": "description", "type": "text", "nullable": true },
+                { "name": "acquired_on", "type": "date", "nullable": true }
+            ]
+        }
+    ]
+}

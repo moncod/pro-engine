@@ -1,0 +1,50 @@
+{
+    "layout_preset": "sidebar-workspace@1.0.0",
+    "scope": "restricted_synthetic_source_archive",
+    "status": "passed",
+    "verified_at": "2026-10-21T13:42:40+07:00",
+    "artifact_revision": "7ec819873cb2802e15f50dd92b4bc933220133f532ac2e540757e703a27ba779",
+    "archive": {
+        "sha256": "344a0924ae578f7b76caa97b997dc99dd836f0edddb8ba30a1faaa6cb0d91406",
+        "bytes": 152936,
+        "files": 101,
+        "manifest_listed_files": 100,
+        "copy_hash_matched": true,
+        "zip_integrity": "passed",
+        "unsafe_paths": 0,
+        "extracted_tree_mismatches": 0,
+        "manifest_hash_mismatches": 0
+    },
+    "environment": {
+        "dependency_install": "official composer:2 container and npm ci from the independently extracted copy",
+        "test_runtime": "host PHP 8.4 and Node.js",
+        "database": "dedicated PostgreSQL 17 test database",
+        "queue": "Redis 8.2 on the local Compose service"
+    },
+    "verification": {
+        "backend": {
+            "tests_passed": 13,
+            "assertions": 100,
+            "warnings": 0
+        },
+        "web": {
+            "typecheck": "passed",
+            "tests_passed": 1,
+            "production_build": "passed",
+            "modules_transformed": 662,
+            "audit_vulnerabilities": 0
+        }
+    },
+    "observed": [
+        "The copied archive retained the exact package SHA-256 and contained no absolute or traversal path.",
+        "The independently extracted 101-file tree matched the clean packaged tree byte for byte.",
+        "Every one of the 100 manifest-listed file hashes matched its extracted file.",
+        "Backend and web dependencies installed from their exact lockfiles after independent extraction.",
+        "The extracted backend suite, web typecheck, web test, production build, and dependency audit passed."
+    ],
+    "limitations": [
+        "This is a restricted synthetic maintainer archive, not an ordinary project source export with project documents and an artifact-specific conformance report.",
+        "The Composer container lacks pcntl, so only dependency installation ignored that platform requirement; the backend test runtime itself had pcntl enabled.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

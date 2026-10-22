@@ -1,0 +1,41 @@
+{
+    "$schema": "../../../../manifest.schema.json",
+    "id": "top-navigation",
+    "display_name": "Top Navigation",
+    "version": "1.0.0",
+    "surface": "web_portal",
+    "target": "web",
+    "lifecycle": "supported",
+    "selection": {
+        "ordinary_enabled": true,
+        "restricted_validation_only": false
+    },
+    "renderer": {
+        "status": "implemented",
+        "binding": "App\\Domain\\Generation\\TopNavigationLayoutRenderer"
+    },
+    "compatibility": {
+        "standard_profiles": ["tor2build-standard@1.0.0"],
+        "application_presets": ["business-web-laravel-vue-pg@1.0.0"],
+        "required_capabilities": ["web_application"]
+    },
+    "languages": ["en", "km"],
+    "page_patterns": ["dashboard", "list", "form", "detail"],
+    "intended_viewports": ["desktop", "tablet", "phone"],
+    "navigation": {
+        "mode": "top_navigation",
+        "desktop_behavior": "horizontal",
+        "narrow_behavior": "menu_drawer",
+        "preserve_destination_state": true
+    },
+    "evidence": {
+        "status": "passed",
+        "artifact_revision": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+        "verified_at": "2026-10-21T12:58:05+07:00"
+    },
+    "limitations": [
+        "Promotion is limited to the exact registered application preset, standard profile, capabilities, languages, and web portal surface declared by this manifest.",
+        "Restricted renderer, generated build, bilingual responsive browser, authorization integration, deterministic regeneration, full backend, independent source-archive, and maintained ordinary project-export evidence passed.",
+        "Generated application readiness still depends on project-specific requirements, verification, and conformance results."
+    ]
+}

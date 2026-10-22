@@ -1,0 +1,21 @@
+meta {
+  name: List province-scoped assets
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/assets?per_page=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+tests {
+  test("returns a successful response", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,26 @@
+{
+    "layout_preset": "business-sidebar@1.0.0",
+    "scope": "maintained_ordinary_project_generation_and_export",
+    "status": "passed",
+    "verified_at": "2026-10-21T13:55:00+07:00",
+    "candidate_artifact_revision": "6c81b99cd09f01ffbe911010a45a3be39a3b971638cad5e30952d1d91c4e6639",
+    "verification": {
+        "test": "tests/Feature/GenerationWorkflowTest.php",
+        "scenario": "ordinary generation and portable export apply the exact approved business sidebar layout",
+        "generation_mode": "ordinary",
+        "approved_binding": "web_administration/business-sidebar@1.0.0",
+        "base_archive": "passed",
+        "portable_export": "passed",
+        "export_status": "verified",
+        "manifest_binding": "matched",
+        "versioned_shell_bytes": "matched"
+    },
+    "observed": [
+        "The project specification accepted an exact Business Sidebar administration-surface selection.",
+        "The planner accepted the supported binding from the approved immutable snapshot without maintainer mode.",
+        "The ordinary base archive and verified portable export retained the exact versioned BusinessSidebarShell source and layout metadata."
+    ],
+    "limitations": [
+        "Preset-level promotion does not certify project-specific generated business behavior; each project still requires its own verification and conformance result."
+    ]
+}

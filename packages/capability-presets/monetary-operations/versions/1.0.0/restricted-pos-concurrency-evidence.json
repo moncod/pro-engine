@@ -1,0 +1,21 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "scope": "restricted_pos_concurrency_and_recovery",
+    "status": "passed",
+    "artifact_revision": "b67de418e3ee9639b95393df0ca1eac1beed6dd9ca909a4c53a370bf07be7c8d",
+    "artifact_files": 103,
+    "fixture": "Synthetic FP-POS-1",
+    "verification": {
+        "postgresql_migrate_seed": "passed",
+        "two_process_same_key_contention": "passed",
+        "contention_tests": 2,
+        "contention_assertions": 8,
+        "single_committed_result": "passed",
+        "lost_response_after_commit_replay": "passed"
+    },
+    "limitations": [
+        "Restricted synthetic evidence only; ordinary generation remains disabled.",
+        "Maker-checker posting, reversal, closing, reconciliation, and later-day reporting remain outstanding.",
+        "brick/math is present in the locked dependency graph but is not yet declared as a direct capability dependency."
+    ]
+}

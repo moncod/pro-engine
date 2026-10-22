@@ -1,0 +1,36 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "restricted_generated_backend_full_suite",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:55:47+07:00",
+    "artifact_revision": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+    "command": "php artisan config:clear && php artisan test --display-warnings",
+    "environment": {
+        "dependency_install": "official composer:2 container on tor2build-dependency-egress",
+        "test_runtime": "host PHP 8.4 with pcntl, pdo_pgsql, and redis",
+        "database": "dedicated PostgreSQL 17 test database",
+        "queue": "Redis 8.2 via predis"
+    },
+    "tests": {
+        "passed": 13,
+        "failed": 0,
+        "assertions": 100,
+        "warnings": 0
+    },
+    "coverage": [
+        "province-scoped asset authorization, validation, filtering, pagination, creation, and read",
+        "Horizon, Pulse, Redis queue, PostgreSQL storage, dashboard authorization, and scheduled maintenance",
+        "Top Navigation guest and authenticated permission context",
+        "database sessions, active/inactive login, logout, redacted audit data, TOTP enrollment/challenge, and single-use recovery codes"
+    ],
+    "observed": [
+        "The initial isolated environment used a sync queue and correctly failed the generated operational-stack assertion.",
+        "After matching the generated production-selected Redis queue configuration, the complete suite passed without warnings.",
+        "All tests ran against a dedicated PostgreSQL database with the local Redis service available."
+    ],
+    "limitations": [
+        "The Composer container lacks pcntl, so only dependency installation ignored that platform requirement; the host test runtime itself had pcntl enabled.",
+        "Independent source-archive installation evidence remains not run.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

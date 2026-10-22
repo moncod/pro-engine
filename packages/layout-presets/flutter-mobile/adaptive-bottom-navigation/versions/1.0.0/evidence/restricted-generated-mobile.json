@@ -1,0 +1,29 @@
+{
+    "layout_preset": "adaptive-bottom-navigation@1.0.0",
+    "scope": "restricted_generated_flutter_foundation",
+    "status": "passed",
+    "verified_at": "2026-10-21T13:50:39+07:00",
+    "artifact_revision": "16323ee743bd6464336aaa17e0b0db9e124cf78608119f7870dce70f41bef20c",
+    "artifact": {
+        "materialized_files": 181,
+        "manifest_listed_files": 180,
+        "mobile_files": 85,
+        "locked_dependencies": true,
+        "shared_openapi_contract": true,
+        "analysis": "passed",
+        "tests_passed": 6
+    },
+    "verified_behavior": [
+        "A narrow phone window uses Material 3 bottom navigation with four stable destinations.",
+        "A 1024-pixel window adapts to a labeled navigation rail.",
+        "Indexed destination state survives navigation changes.",
+        "The running widget switches between English and Khmer labels.",
+        "The generated mobile tree carries the exact backend OpenAPI document and an explicit API-client boundary.",
+        "Generated dependency resolution completed offline from the committed lockfile."
+    ],
+    "limitations": [
+        "This evidence covers the restricted Flutter source foundation, static analysis, and widget behavior only.",
+        "Android and iOS builds, device runtime, authentication, secure storage, offline synchronization, and independent source-archive evidence remain separate gates.",
+        "This evidence does not authorize ordinary selection or preset promotion."
+    ]
+}

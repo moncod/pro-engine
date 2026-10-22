@@ -1,0 +1,40 @@
+{
+  "$schema": "https://getcomposer.org/schema.json",
+  "name": "tor2build/generated-business-api",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.4.1",
+    "laravel/framework": "^13.0",
+    "laravel/sanctum": "^4.3"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.24",
+    "laravel/pint": "^1.27",
+    "mockery/mockery": "^1.6",
+    "pestphp/pest": "^5.3",
+    "pestphp/pest-plugin-laravel": "^5.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Database\\Factories\\": "database/factories/",
+      "Database\\Seeders\\": "database/seeders/"
+    }
+  },
+  "autoload-dev": { "psr-4": { "Tests\\": "tests/" } },
+  "scripts": {
+    "post-autoload-dump": ["Illuminate\\Foundation\\ComposerScripts::postAutoloadDump", "@php artisan package:discover --ansi"],
+    "test": ["@php artisan config:clear --ansi", "@php artisan test"],
+    "lint": ["pint --test"]
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "platform": { "php": "8.4.1" },
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "allow-plugins": { "pestphp/pest-plugin": true }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

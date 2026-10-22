@@ -1,44 +1,87 @@
-/.phpunit.cache
-/bootstrap/ssr
-/node_modules
-/public/build
+# Environment and secrets
+.env
+.env.*
+!.env.example
+/auth.json
+
+# PHP / Laravel
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.phpactor.json
+/bootstrap/ssr/
+/public/build/
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
 /storage/*.key
-/storage/pail
-/resources/js/actions
-/resources/js/routes
-/resources/js/wayfinder
-/vendor
+/storage/pail/
+
+# Generated Laravel Wayfinder files
+/resources/js/actions/
+/resources/js/routes/
+/resources/js/wayfinder/
+
+# Node.js
+/node_modules/
+/services/build-worker/node_modules/
+/services/build-worker/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python document worker
+/services/document-worker/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Flutter / Dart generated files
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/coverage/
+**/ios/Flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+
+# Temporary and generated files
+/tmp/
+*.log
+/coverage/
+
+# Operating system
 .DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
-/.fleet
-/.idea
-/.nova
-/.vscode
-/.zed
-/.agents
-/.amp
-/.claude
-/.cursor
-/.factory
-/.grok
-/.junie
-/.kiro
-/.pi
+Thumbs.db
+
+# Editors
+/.fleet/
+/.idea/
+/.nova/
+/vscode/
+/.zed/
+
+# AI and local development tools
+/.agents/
+/.amp/
+/.claude/
+/.cursor/
+/.factory/
+/grok/
+/.junie/
+/.kiro/
+/.pi/
 /.mcp.json
 /AGENTS.md
 /CLAUDE.md
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Legacy local environments
+Homestead.json
+Homestead.yaml

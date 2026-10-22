@@ -14,6 +14,9 @@ export default defineConfig({
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                    // Let CSS request only the faces used by the current page. Preloading
+                    // all three generated unused-font warnings on Khmer-first screens.
+                    preload: false,
                 }),
             ],
         }),
@@ -32,6 +35,12 @@ export default defineConfig({
         }),
     ]),
     server: {
+        proxy: {
+            '/api': 'http://127.0.0.1:8000',
+            '/sanctum': 'http://127.0.0.1:8000',
+            '/login': 'http://127.0.0.1:8000',
+            '/logout': 'http://127.0.0.1:8000',
+        },
         watch: {
             ignored: [
                 '**/.agents/**',

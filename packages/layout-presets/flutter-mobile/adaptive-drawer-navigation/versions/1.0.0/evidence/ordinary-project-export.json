@@ -1,0 +1,28 @@
+{
+    "layout_preset": "adaptive-drawer-navigation@1.0.0",
+    "scope": "maintained_ordinary_project_generation_and_export",
+    "status": "passed",
+    "verified_at": "2026-10-21T17:30:00+07:00",
+    "candidate_artifact_revision": "35587b03b2df3cef73eedc3e95456cfabf7cda4ab5c95e69b59acf6cb5f23ffd",
+    "verification": {
+        "test": "tests/Feature/GenerationWorkflowTest.php",
+        "scenario": "ordinary generation and portable export apply the exact approved adaptive drawer mobile layout",
+        "generation_mode": "ordinary",
+        "approved_binding": "flutter_mobile/adaptive-drawer-navigation@1.0.0",
+        "base_archive": "passed",
+        "portable_export": "passed",
+        "export_status": "verified",
+        "manifest_binding": "matched",
+        "versioned_shell_bytes": "matched",
+        "shared_openapi_contract": "matched"
+    },
+    "observed": [
+        "The approved immutable project snapshot selected the exact supported Flutter drawer layout without maintainer mode.",
+        "The ordinary base archive contained the exact versioned AdaptiveDrawerShell, excluded the bottom shell, and shared the backend OpenAPI contract.",
+        "The verified portable source export retained the exact drawer shell bytes and supported layout metadata."
+    ],
+    "limitations": [
+        "Physical-device and signed-release runtime remain unverified; current platform evidence is Android debug and unsigned iOS simulator output.",
+        "Preset-level promotion does not certify project-specific generated business behavior; each project still requires its own verification and conformance result."
+    ]
+}

@@ -1,0 +1,5 @@
+{
+    "version": "1",
+    "name": "{{PROJECT_NAME}} API",
+    "type": "collection"
+}

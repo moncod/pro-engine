@@ -1,0 +1,28 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "scope": "restricted_exact_decimal_foundation",
+    "status": "passed",
+    "verified_at": "2026-10-21T15:43:00+07:00",
+    "artifact_revision": "233a0b8c0c697685d3281484613fa8bbfd65b3f91aa76513952eb8849b21ca9c",
+    "artifact_files": 97,
+    "verification": {
+        "locked_composer_install": "passed",
+        "postgresql_migrate_seed": "passed",
+        "exact_money_tests": 2,
+        "exact_money_assertions": 8,
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "verified_behavior": [
+        "Plain decimal strings are parsed without binary floating-point arithmetic.",
+        "Addition and subtraction require identical currency, scale, and rounding policy.",
+        "Half-up and half-even rounding produce independently asserted boundary results.",
+        "JSON serializes money as a decimal string.",
+        "PostgreSQL uses numeric(20,2), a three-letter currency constraint, and a currency/date index."
+    ],
+    "limitations": [
+        "This foundation does not implement sale, payment, refund, ledger, or reporting workflows.",
+        "brick/math is currently present through the locked framework dependency graph; direct dependency declaration is required before promotion.",
+        "This evidence does not authorize ordinary capability selection or profile promotion."
+    ]
+}

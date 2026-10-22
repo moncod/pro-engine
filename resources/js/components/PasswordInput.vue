@@ -4,6 +4,7 @@ import { ref, useTemplateRef } from 'vue';
 import type { HTMLAttributes } from 'vue';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useLocale } from '@/composables/useLocale';
 
 defineOptions({ inheritAttrs: false });
 
@@ -14,6 +15,7 @@ const props = defineProps<{
 
 const showPassword = ref(false);
 const inputRef = useTemplateRef('inputRef');
+const { t } = useLocale();
 
 defineExpose({
     $el: inputRef,
@@ -38,7 +40,7 @@ defineExpose({
                     'absolute inset-y-0 right-0 flex items-center rounded-r-md px-3 text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none',
                 )
             "
-            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+            :aria-label="showPassword ? t('password.hide') : t('password.show')"
             :tabindex="-1"
         >
             <EyeOff v-if="showPassword" class="size-4" />

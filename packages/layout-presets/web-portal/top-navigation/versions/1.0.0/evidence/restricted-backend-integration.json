@@ -1,0 +1,32 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "restricted_generated_backend",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:53:34+07:00",
+    "artifact_revision": "d3ad08ed769efe5180e008c4b4b585313934a910fe419c4987016db0f3089d0e",
+    "test_file_sha256": "cc3f55fd21bba1c90d678e52be042a6989969c88804868913399c19974c1e542",
+    "command": "php artisan test tests/Feature/TopNavigationTest.php --display-warnings",
+    "environment": {
+        "dependency_install": "official composer:2 container on tor2build-dependency-egress",
+        "test_runtime": "host PHP 8.4 with pcntl and pdo_pgsql",
+        "database": "dedicated PostgreSQL 17 test database",
+        "redis": "local Redis 8.2 service available; test cache/session isolated in memory"
+    },
+    "tests": {
+        "passed": 2,
+        "failed": 0,
+        "assertions": 20,
+        "warnings": 0
+    },
+    "observed": [
+        "The unauthenticated login response shared auth.user as null.",
+        "An authenticated user with the production-equivalent assets.view permission received a successful Assets Inertia response.",
+        "The generated Inertia response shared the exact permission list used by Top Navigation visibility policy.",
+        "Database migrations and both tests ran against a dedicated PostgreSQL database."
+    ],
+    "limitations": [
+        "The Composer container lacks pcntl, so only dependency installation ignored that platform requirement; the host test runtime itself had pcntl enabled.",
+        "This evidence covers the generated guest/user Top Navigation integration test; the full generated backend suite and independently extracted archive are recorded separately when completed.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

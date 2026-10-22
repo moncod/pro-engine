@@ -1,0 +1,20 @@
+:root {
+    --cs-color-canvas: #f7f8fa;
+    --cs-color-surface: #fff;
+    --cs-color-text: #18201d;
+    --cs-color-text-muted: #65716c;
+    --cs-color-border: #dfe5e2;
+    --cs-color-brand: #087f5b;
+    --cs-color-brand-strong: #055f45;
+    --cs-color-brand-soft: #e7f6f0;
+    --cs-color-focus: #22c55e;
+    --cs-radius-control: 0.75rem;
+    --cs-radius-panel: 1rem;
+    --cs-space-control: 0.625rem;
+    --cs-space-page: clamp(1rem, 3vw, 2rem);
+    --cs-size-sidebar-compact: 5rem;
+    --cs-size-sidebar-expanded: 16rem;
+    --cs-size-topbar: 4rem;
+    --cs-size-content-max: 90rem;
+    --cs-shadow-floating: 0 16px 40px rgb(18 54 39 / 14%);
+}

@@ -1,0 +1,114 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "display_name",
+        "version",
+        "lifecycle",
+        "stack",
+        "capabilities",
+        "allowed_paths",
+        "forbidden_paths",
+        "verification_commands",
+        "live_verification"
+    ],
+    "properties": {
+        "$schema": { "type": "string" },
+        "id": { "const": "business-web-laravel-vue-pg" },
+        "display_name": { "const": "Business Clean" },
+        "version": { "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "lifecycle": {
+            "enum": ["draft", "validating", "supported", "deprecated"]
+        },
+        "project_spec": { "type": "string" },
+        "application_family": { "const": "business-web" },
+        "platforms": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+        },
+        "languages": {
+            "type": "array",
+            "items": { "enum": ["en", "km"] },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "stack": { "type": "object" },
+        "capabilities": {
+            "type": "object",
+            "additionalProperties": {
+                "enum": ["template_verified", "ai_task_required", "unsupported"]
+            }
+        },
+        "entities": { "type": "object" },
+        "modules": { "type": "object" },
+        "permission_patterns": {
+            "type": "array",
+            "items": { "type": "string" }
+        },
+        "design_tokens": { "type": "object" },
+        "rendering": { "type": "object" },
+        "allowed_paths": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+        },
+        "forbidden_paths": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+        },
+        "verification_commands": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+        },
+        "live_verification": {
+            "type": "object",
+            "required": [
+                "status",
+                "required_phase",
+                "ordinary_generation_enabled",
+                "maintainer_fixture_only",
+                "verified_at",
+                "evidence"
+            ],
+            "properties": {
+                "status": { "enum": ["not_run", "passed", "failed"] },
+                "required_phase": { "const": "P10" },
+                "ordinary_generation_enabled": { "type": "boolean" },
+                "maintainer_fixture_only": { "type": "boolean" },
+                "verified_at": {
+                    "type": ["string", "null"],
+                    "format": "date-time"
+                },
+                "evidence": { "const": "./p10-evidence.json" }
+            },
+            "additionalProperties": false,
+            "allOf": [
+                {
+                    "if": { "properties": { "status": { "const": "passed" } } },
+                    "then": {
+                        "properties": {
+                            "ordinary_generation_enabled": { "const": true },
+                            "maintainer_fixture_only": { "const": false },
+                            "verified_at": {
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        }
+                    },
+                    "else": {
+                        "properties": {
+                            "ordinary_generation_enabled": { "const": false },
+                            "maintainer_fixture_only": { "const": true },
+                            "verified_at": { "type": "null" }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

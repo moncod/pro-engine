@@ -1,0 +1,31 @@
+{
+    "layout_preset": "sidebar-workspace@1.0.0",
+    "scope": "restricted_generated_backend_full_suite",
+    "status": "passed",
+    "verified_at": "2026-10-21T14:20:00+07:00",
+    "artifact_revision": "7ec819873cb2802e15f50dd92b4bc933220133f532ac2e540757e703a27ba779",
+    "command": "php artisan test --display-warnings",
+    "environment": {
+        "dependency_install": "official composer:2 container using the generated composer.lock on tor2build-dependency-egress",
+        "test_runtime": "host PHP 8.4 with pcntl and pdo_pgsql",
+        "database": "dedicated sidebar_workspace_d6 database on PostgreSQL 17",
+        "queue": "Redis 8.2 on the local Compose service via Predis"
+    },
+    "tests": {
+        "passed": 13,
+        "failed": 0,
+        "assertions": 100,
+        "warnings": 0
+    },
+    "covered": [
+        "Province-scoped asset authorization, validation, filtering, pagination, creation, and reads.",
+        "Sidebar Workspace guest/staff role context and protected Inertia navigation.",
+        "Database-backed sessions, login/logout, inactive accounts, audit redaction, privileged TOTP, and single-use recovery codes.",
+        "Horizon/Pulse PostgreSQL and Redis configuration, dashboard permission, scheduled metrics, and pruning."
+    ],
+    "limitations": [
+        "The Composer container ignored only ext-pcntl because that extension is absent from the dependency-install image; the host full-suite runtime had pcntl enabled.",
+        "Regeneration/preservation and independently extracted source archive remain separate gates.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "schema_version": "1.0.0",
+    "profile": "tor2build-standard@1.0.0",
+    "scenarios": [
+        {
+            "id": "small-pos-monetary",
+            "tor_summary": "A small POS records exact-price sales, payments, refunds, and daily totals.",
+            "requirements": ["BR-101"],
+            "required_capabilities": ["monetary_operations"],
+            "expected_outcome": "supported_with_exact_policy"
+        },
+        {
+            "id": "lig-savings-lending-ledger",
+            "tor_summary": "A LIG manages scoped members, savings, loans, approvals, and balanced ledger postings.",
+            "requirements": ["BR-201"],
+            "required_capabilities": [
+                "monetary_operations",
+                "accounting_ledger",
+                "savings_lending",
+                "lig_tenancy"
+            ],
+            "expected_outcome": "blocked_until_verified_profile"
+        },
+        {
+            "id": "mobile-offline-field-work",
+            "tor_summary": "Field staff use a Flutter client with durable offline drafts and synchronized submissions.",
+            "requirements": ["FR-301"],
+            "required_capabilities": ["flutter_mobile", "offline_sync"],
+            "expected_outcome": "blocked_until_verified_profile"
+        },
+        {
+            "id": "gis-advanced-search",
+            "tor_summary": "Users map spatial records and perform tenant-aware advanced search.",
+            "requirements": ["FR-401"],
+            "required_capabilities": ["maps_gis", "advanced_search"],
+            "expected_outcome": "blocked_until_verified_profile"
+        }
+    ]
+}

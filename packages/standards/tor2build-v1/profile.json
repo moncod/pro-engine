@@ -1,0 +1,136 @@
+{
+    "$schema": "./profile.schema.json",
+    "id": "tor2build-standard",
+    "version": "1.0.0",
+    "display_name": "TOR2Build Standard v1",
+    "lifecycle": "supported",
+    "eligible_as_default": true,
+    "core": {
+        "architecture": "modular-monolith",
+        "backend": "php-8.4-laravel-13",
+        "database": "postgresql-17",
+        "web": "inertia-vue3-typescript",
+        "languages": ["en", "km"],
+        "business_timezone_default": "Asia/Phnom_Penh",
+        "requires_locked_dependencies": true,
+        "requires_portable_source_export": true,
+        "requires_application_conformance_report": true
+    },
+    "release": {
+        "published_at": "2026-10-20T16:51:49Z",
+        "evidence_max_age_days": 180,
+        "preset": {
+            "id": "business-web-laravel-vue-pg",
+            "version": "1.0.0"
+        },
+        "toolchain": {
+            "php": "8.4.1",
+            "laravel": "13.37.0",
+            "node": "24.11.0",
+            "vue": "3.5.44",
+            "typescript": "5.9.3",
+            "vite": "8.3.4",
+            "vitest": "5.0.5",
+            "postgresql": "17.6",
+            "redis": "8.2"
+        },
+        "artifacts": [
+            {
+                "role": "preset_manifest",
+                "path": "packages/presets/business-web/versions/1.0.0/manifest.json",
+                "sha256": "b6379c93cca5d47026e7d7291f6ae53189aa102114bf557080729da8179b088b"
+            },
+            {
+                "role": "composer_lock",
+                "path": "packages/presets/business-web/versions/1.0.0/template/backend/composer.lock",
+                "sha256": "5169b6d9dd7bb4889ef6648d4a807b5925fdc6af2f0d7f3b3f7cc00b3a09b7d9"
+            },
+            {
+                "role": "npm_lock",
+                "path": "packages/presets/business-web/versions/1.0.0/template/web/package-lock.json",
+                "sha256": "620b3252b8f58f36ad33bcd828f4beb136cd29749edc3861a86945f5f0ea862f"
+            },
+            {
+                "role": "dependency_inventory",
+                "path": "packages/presets/business-web/versions/1.0.0/template/docs/dependency-inventory.json",
+                "sha256": "d8bf9f146288b3fdb194826ad294c8174e98daa69b429dc410c290f758af15ff"
+            },
+            {
+                "role": "license_inventory",
+                "path": "packages/presets/business-web/versions/1.0.0/template/LICENSES.md",
+                "sha256": "a614145d9170eeb6d6e042406dcbede2d8c8931b2486b800b16072e553377439"
+            },
+            {
+                "role": "promotion_evidence",
+                "path": "packages/presets/business-web/versions/1.0.0/p10-evidence.json",
+                "sha256": "e1bfa6624f86600b3264047373367f4a861c46435af90c5e8dfab4600c8f72da"
+            }
+        ]
+    },
+    "capabilities": {
+        "web_application": {
+            "support": "supported",
+            "reason": "The Business Clean web baseline passed all v1 promotion gates."
+        },
+        "flutter_mobile": {
+            "support": "supported",
+            "reason": "The Adaptive Bottom and Adaptive Drawer Flutter outputs passed locked dependency installation, analysis, widget/unit tests, authenticated device-token behavior, encrypted offline-foundation tests, Android debug builds, unsigned iOS simulator builds, independent source-archive verification, and ordinary approved-project export. Physical-device and signed-release runtime remain declared limitations."
+        },
+        "monetary_operations": {
+            "support": "supported",
+            "reason": "Exact-decimal POS behavior, idempotency, concurrency recovery, PostgreSQL integration, locked dependencies, authenticated API/UI, and responsive English/Khmer browser flows are verified for the recorded artifact revision."
+        },
+        "accounting_ledger": {
+            "support": "supported",
+            "reason": "Exact balanced posting, maker/checker separation, linked reversal, close-period enforcement, reconciliation, authenticated permission-checked API/UI, repeatable PostgreSQL seeding, and responsive English/Khmer browser flows are verified for the recorded artifact revision."
+        },
+        "savings_lending": {
+            "support": "unsupported",
+            "reason": "Financial-policy and workflow gates are not verified."
+        },
+        "lig_tenancy": {
+            "support": "unsupported",
+            "reason": "Cross-LIG authorization evidence is not available."
+        },
+        "offline_sync": {
+            "support": "unsupported",
+            "reason": "Durable outbox and conflict-resolution evidence is not available."
+        },
+        "maps_gis": {
+            "support": "unsupported",
+            "reason": "PostGIS and client-map verification is not available."
+        },
+        "advanced_search": {
+            "support": "unsupported",
+            "reason": "Tenant-aware indexing and recovery evidence is not available."
+        },
+        "reports_exports": {
+            "support": "validating",
+            "reason": "Control-plane handover documents are verified, but generated-application report workflows, totals, filters, queues, and untrusted spreadsheet handling still require representative evidence."
+        },
+        "file_media": {
+            "support": "unsupported",
+            "reason": "Quarantine and malware-scanner behavior is not verified."
+        }
+    },
+    "promotion_gates": [
+        "profile_schema_valid",
+        "dependency_locks_verified",
+        "dependency_security_inventory_verified",
+        "synthetic_fixture_rendered",
+        "clean_postgresql_migrations_pass",
+        "backend_tests_pass",
+        "frontend_typecheck_tests_build_pass",
+        "isolated_application_start_pass",
+        "operational_monitoring_verified",
+        "mfa_flow_verified",
+        "source_export_reinstall_pass",
+        "bilingual_documents_inspected",
+        "conformance_report_complete"
+    ],
+    "evidence": {
+        "status": "passed",
+        "artifact_revision": "sha256:004c3d1d53ba208dc9150c7a046802ba716d6fc103da9ad045a1f829ace8b8d2",
+        "verified_at": "2026-10-20T16:51:49Z"
+    }
+}

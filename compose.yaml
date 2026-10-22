@@ -1,0 +1,93 @@
+name: tor2build
+
+services:
+    postgres:
+        image: postgres:17.6-alpine
+        environment:
+            POSTGRES_DB: tor2build
+            POSTGRES_USER: tor2build
+            POSTGRES_PASSWORD: local-development-only
+        ports:
+            - '127.0.0.1:54329:5432'
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U tor2build -d tor2build']
+            interval: 5s
+            timeout: 3s
+            retries: 12
+        volumes:
+            - tor2build-postgres:/var/lib/postgresql/data
+
+    redis:
+        image: redis:8.2-alpine
+        command:
+            [
+                'redis-server',
+                '--appendonly',
+                'yes',
+                '--maxmemory-policy',
+                'noeviction',
+            ]
+        ports:
+            - '127.0.0.1:6389:6379'
+        healthcheck:
+            test: ['CMD', 'redis-cli', 'ping']
+            interval: 5s
+            timeout: 3s
+            retries: 12
+        volumes:
+            - tor2build-redis:/data
+
+    document-worker:
+        build:
+            context: ./services/document-worker
+        environment:
+            DOCUMENT_WORKER_TOKEN: ${DOCUMENT_WORKER_TOKEN:-local-document-worker-token-change-me}
+            TOR2BUILD_SOFFICE_PATH: /usr/bin/soffice
+        ports:
+            - '127.0.0.1:8101:8101'
+        read_only: true
+        tmpfs:
+            - /tmp:size=256m,noexec,nosuid
+        security_opt:
+            - no-new-privileges:true
+
+    build-worker:
+        build:
+            context: ./services/build-worker
+        environment:
+            BUILD_WORKER_TOKEN: ${BUILD_WORKER_TOKEN:-local-build-worker-token-change-me-32chars}
+            SANDBOX_PROVIDER: ${SANDBOX_PROVIDER:-local_docker}
+            LOCAL_DOCKER_IMAGE: ${LOCAL_DOCKER_IMAGE:-tor2build-sandbox:local}
+            LOCAL_DOCKER_DEPENDENCY_NETWORK: ${LOCAL_DOCKER_DEPENDENCY_NETWORK:-tor2build-dependency-egress}
+            LOCAL_DOCKER_PREVIEW_NETWORK: ${LOCAL_DOCKER_PREVIEW_NETWORK:-tor2build-preview-isolated}
+            PREVIEW_PUBLIC_BASE_URL: ${PREVIEW_PUBLIC_BASE_URL:-http://preview.localhost:8201}
+            E2B_API_KEY: ${E2B_API_KEY:-}
+            E2B_TEMPLATE: ${E2B_TEMPLATE:-}
+        ports:
+            - '127.0.0.1:8201:8201'
+        read_only: true
+        tmpfs:
+            - /tmp:size=64m,noexec,nosuid
+        volumes:
+            - tor2build-build-worker-state:/data
+            - /var/run/docker.sock:/var/run/docker.sock
+        group_add:
+            - '0'
+        networks:
+            - default
+            - dependency-egress
+            - preview-isolated
+        security_opt:
+            - no-new-privileges:true
+
+volumes:
+    tor2build-postgres:
+    tor2build-redis:
+    tor2build-build-worker-state:
+
+networks:
+    dependency-egress:
+        name: tor2build-dependency-egress
+    preview-isolated:
+        name: tor2build-preview-isolated
+        internal: true

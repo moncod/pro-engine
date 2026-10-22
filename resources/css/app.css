@@ -7,10 +7,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Bundle the same OFL-licensed Khmer face used by document exports so UI shaping and
+ * line metrics do not depend on the operating system's optional Khmer fonts.
+ */
+@font-face {
+    font-family: 'Noto Sans Khmer';
+    src: url('../fonts/NotoSansKhmer.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+1780-17FF, U+19E0-19FF;
+}
+
 @theme inline {
     --font-sans:
-        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        Instrument Sans, 'Noto Sans Khmer', ui-sans-serif, system-ui,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
     --radius-lg: var(--radius);
@@ -83,9 +96,9 @@
     body,
     html {
         --font-sans:
-            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-            'Noto Color Emoji';
+            'Instrument Sans', 'Noto Sans Khmer', ui-sans-serif, system-ui,
+            sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+            'Segoe UI Symbol', 'Noto Color Emoji';
     }
 }
 
@@ -168,5 +181,13 @@
     }
     body {
         @apply bg-background text-foreground;
+    }
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+    button:disabled,
+    [role='button'][aria-disabled='true'] {
+        cursor: not-allowed;
     }
 }

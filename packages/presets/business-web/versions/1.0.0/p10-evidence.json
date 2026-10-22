@@ -1,0 +1,44 @@
+{
+    "status": "passed",
+    "preset_id": "business-web-laravel-vue-pg",
+    "preset_version": "1.0.0",
+    "standard_profile": "tor2build-standard@1.0.0",
+    "artifact_revision": "sha256:004c3d1d53ba208dc9150c7a046802ba716d6fc103da9ad045a1f829ace8b8d2",
+    "validation_run_id": "01a15a32-109e-7076-8650-7108e2a5b856",
+    "verified_at": "2026-10-20T16:51:49Z",
+    "passed_gates": [
+        "profile_schema_valid",
+        "dependency_locks_verified",
+        "dependency_security_inventory_verified",
+        "synthetic_fixture_rendered",
+        "clean_postgresql_migrations_pass",
+        "backend_tests_pass",
+        "frontend_typecheck_tests_build_pass",
+        "isolated_application_start_pass",
+        "operational_monitoring_verified",
+        "mfa_flow_verified",
+        "source_export_reinstall_pass",
+        "bilingual_documents_inspected",
+        "conformance_report_complete"
+    ],
+    "blocked_gates": [],
+    "checks": {
+        "isolated_runtime": "The exact clean source export started on an internal Docker network; metadata and general egress were blocked while service-to-service PostgreSQL, Redis, PHP-FPM, and Nginx communication remained available.",
+        "backend": "PostgreSQL 17.6 migration/seed, 11 tests (80 assertions), Pint, and PHPStan passed in the exact generated runtime.",
+        "frontend": "Typecheck, 1 test, and production build passed with Vite 8.3.4.",
+        "dependency_security_inventory": "PASS: the exact production Composer lock and complete 236-package npm graph reported zero known advisories; the generated inventory records 138 PHP and 236 npm packages with no missing declared licenses.",
+        "deployment": "Docker Compose PostgreSQL, Redis, PHP-FPM, Nginx, database seed, Horizon, Pulse, scheduler, and the Inertia login response passed.",
+        "operational_monitoring": "PASS: Horizon supervised the bounded Redis queue worker, the scheduler listed Horizon snapshots and Pulse purging, dashboard gates required operations.view plus privileged-role MFA, and Pulse collected useful PostgreSQL-backed request data in both the exact and independent-reinstall stacks.",
+        "source_export_reinstall": "Source ZIP sha256:2352543134a0c4968bf5d466012fe0b5fa076882922a7f3ca7f14738fcb97d80 passed archive integrity, contained no .env/vendor/node_modules, and independently installed and ran from a clean extraction.",
+        "bilingual_documents": {
+            "inspection": "PASS: all three pages of each Khmer and English PDF were visually inspected after the corresponding DOCX was rendered by the containerized document worker with bundled Noto Sans Khmer. No clipping, overlap, missing glyph boxes, broken tables, or defective page breaks remained.",
+            "english_docx_sha256": "d77c19511a105709f914f9d040c904a566e3b3f15a7d81414c1aad575ea6d117",
+            "english_pdf_sha256": "da2b1147ef42338dbc560fbee6d85d8c1d4b93ad50e20a867dc257d1d3321929",
+            "khmer_docx_sha256": "afb82c7e603b2da1073f257aabb46c433ef12033f3621c196d1829fcd28c1202",
+            "khmer_pdf_sha256": "6b66229665f320861f7df49b36ef3ad3260e655f552d5399411cddff6d2111d2"
+        },
+        "mfa": "PASS: privileged roles are forced through TOTP enrollment, six-digit challenge, recovery-code storage, single-use recovery, replay rejection, and audited security events; generated feature tests passed.",
+        "conformance_report": "p10-conformance-report.json and p10-conformance-report.md cover every promotion gate for this artifact revision."
+    },
+    "note": "All promotion gates passed for this exact artifact revision. Application-specific conformance remains required for each generated project."
+}

@@ -1,0 +1,24 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "scope": "restricted_balanced_journal_workflow",
+    "status": "passed",
+    "artifact_revision": "6d55ed72ebcada070aa8626f4246d4667d042a793bd0cf93d996261e79f7b55a",
+    "artifact_files": 108,
+    "fixture": "Synthetic FP-POS-1",
+    "verification": {
+        "postgresql_migrate_seed": "passed",
+        "journal_tests": 3,
+        "journal_assertions": 13,
+        "exact_balance": "passed",
+        "maker_checker_separation": "passed",
+        "posted_amount_immutability": "passed",
+        "linked_reversal": "passed",
+        "closed_period_rejection": "passed",
+        "pint": "passed",
+        "phpstan": "passed"
+    },
+    "limitations": [
+        "Restricted synthetic evidence only; ordinary generation remains disabled.",
+        "Reconciliation, later-day reporting, policy-driven lending/savings, and direct dependency declaration remain outstanding."
+    ]
+}

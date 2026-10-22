@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { Monitor, Moon, Sun } from '@lucide/vue';
 import { useAppearance } from '@/composables/useAppearance';
+import { useLocale } from '@/composables/useLocale';
+import { computed } from 'vue';
 
 const { appearance, updateAppearance } = useAppearance();
+const { t } = useLocale();
 
-const tabs = [
-    { value: 'light', Icon: Sun, label: 'Light' },
-    { value: 'dark', Icon: Moon, label: 'Dark' },
-    { value: 'system', Icon: Monitor, label: 'System' },
-] as const;
+const tabs = computed(() => [
+    { value: 'light' as const, Icon: Sun, label: t('appearance.light') },
+    { value: 'dark' as const, Icon: Moon, label: t('appearance.dark') },
+    { value: 'system' as const, Icon: Monitor, label: t('appearance.system') },
+]);
 </script>
 
 <template>

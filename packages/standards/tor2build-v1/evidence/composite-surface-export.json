@@ -1,0 +1,49 @@
+{
+    "standard_profile": "tor2build-standard@1.0.0",
+    "scope": "restricted_composite_surface_source_install",
+    "status": "passed",
+    "verified_at": "2026-10-21T18:15:00+07:00",
+    "artifact_revision": "0c47f5c9c7cbaef42a1ad2ddebe7e241a19e84b27d86a5682a29bf309cacf1cb",
+    "artifact": {
+        "materialized_files": 203,
+        "surfaces": {
+            "web_administration": "business-sidebar@1.0.0",
+            "web_portal": "top-navigation@1.0.0",
+            "flutter_mobile": "adaptive-drawer-navigation@1.0.0"
+        },
+        "primary_layout": "top-navigation@1.0.0",
+        "composite_web_dispatch": "route_prefix_/admin",
+        "portable_export_test": "passed"
+    },
+    "verification": {
+        "locked_composer_install": "passed",
+        "backend_pint": "passed",
+        "backend_phpstan": "passed",
+        "backend_postgresql_tests": {
+            "status": "passed",
+            "tests": 20,
+            "assertions": 159,
+            "warnings": 20
+        },
+        "locked_npm_install": "passed",
+        "web_typecheck": "passed",
+        "web_tests": 1,
+        "web_production_build": {
+            "status": "passed",
+            "modules_transformed": 672
+        },
+        "locked_flutter_dependencies": "passed",
+        "flutter_analysis": "passed",
+        "flutter_tests": 10
+    },
+    "observed": [
+        "The exact approved surface bindings remained in the generated manifest and portable source export.",
+        "The generated Web source retained both versioned shells and selected AdministrationLayout for /admin routes while using PortalLayout elsewhere.",
+        "The generated Mobile source retained the independently selected Adaptive Drawer shell and the shared backend OpenAPI contract.",
+        "The independently materialized source installed locked dependencies and passed backend, Web, and Flutter verification."
+    ],
+    "limitations": [
+        "This composite evidence uses PostgreSQL 17 in a temporary local container; it is not a production deployment.",
+        "Physical-device and signed-release Mobile runtime remain unverified."
+    ]
+}

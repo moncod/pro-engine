@@ -1,0 +1,39 @@
+{
+    "$schema": "../../../../manifest.schema.json",
+    "id": "sidebar-workspace",
+    "display_name": "Sidebar Workspace",
+    "version": "1.0.0",
+    "surface": "web_portal",
+    "target": "web",
+    "lifecycle": "supported",
+    "selection": {
+        "ordinary_enabled": true,
+        "restricted_validation_only": false
+    },
+    "renderer": {
+        "status": "implemented",
+        "binding": "App\\Domain\\Generation\\SidebarWorkspaceLayoutRenderer"
+    },
+    "compatibility": {
+        "standard_profiles": ["tor2build-standard@1.0.0"],
+        "application_presets": ["business-web-laravel-vue-pg@1.0.0"],
+        "required_capabilities": ["web_application"]
+    },
+    "languages": ["en", "km"],
+    "page_patterns": ["dashboard", "list", "form", "detail"],
+    "intended_viewports": ["desktop", "tablet", "phone"],
+    "navigation": {
+        "mode": "sidebar",
+        "desktop_behavior": "expanded_collapsible",
+        "narrow_behavior": "drawer",
+        "preserve_destination_state": true
+    },
+    "evidence": {
+        "status": "passed",
+        "artifact_revision": "7ec819873cb2802e15f50dd92b4bc933220133f532ac2e540757e703a27ba779",
+        "verified_at": "2026-10-21T13:44:59+07:00"
+    },
+    "limitations": [
+        "Preset-level promotion does not certify project-specific generated business behavior; each project still requires its own verification and conformance result."
+    ]
+}

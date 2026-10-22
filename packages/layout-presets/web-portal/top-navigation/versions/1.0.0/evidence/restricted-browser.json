@@ -1,0 +1,44 @@
+{
+    "layout_preset": "top-navigation@1.0.0",
+    "scope": "restricted_synthetic_fixture",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:49:28+07:00",
+    "browser": "system Google Chrome via Playwright",
+    "command": "playwright test --config packages/layout-presets/web-portal/top-navigation/versions/1.0.0/fixtures/synthetic-preview/playwright.config.ts",
+    "tests": {
+        "passed": 3,
+        "failed": 0
+    },
+    "viewports": [
+        {
+            "name": "desktop",
+            "width": 1440,
+            "height": 1000,
+            "screenshot_sha256": "7c3a777f69e6b90a1e2bc8a254697b95a13bd01ae3d25f3bbb30f9e79fb76342"
+        },
+        {
+            "name": "tablet",
+            "width": 834,
+            "height": 1112,
+            "screenshot_sha256": "453110431fbf5634aa9e15a8b00d5d172cb8fb53bd5f915d9353f36724a46944"
+        },
+        {
+            "name": "phone",
+            "width": 390,
+            "height": 844,
+            "screenshot_sha256": "3ba8e905b691b97cdc98668ae5cf8483ae9e05c0ee4aa9202d9b8e19badd545d"
+        }
+    ],
+    "observed": [
+        "No document or body horizontal overflow remained at any maintained viewport.",
+        "Desktop horizontal navigation preserved destination identity and active-page semantics.",
+        "Tablet and phone drawers opened, navigated to List, closed, and retained the active destination.",
+        "English-to-Khmer switching updated the shell, navigation, heading, actions, and fixture notice.",
+        "Manual screenshot inspection found readable Khmer shaping, aligned content, and no clipped primary controls."
+    ],
+    "limitations": [
+        "Evidence covers the restricted standalone fixture using the exact versioned shell, not a running generated backend/Inertia wrapper.",
+        "Generated authorization integration, regeneration, backend full-suite, and archive evidence remain not run.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

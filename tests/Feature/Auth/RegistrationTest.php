@@ -1,5 +1,7 @@
 <?php
 
+use App\Actions\Fortify\CreateNewUser;
+use App\Models\User;
 use Laravel\Fortify\Features;
 
 beforeEach(function () {
@@ -22,4 +24,18 @@ test('new users can register', function () {
 
     $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
+});
+
+test('new local users are immediately email verified', function () {
+    $this->app->detectEnvironment(fn (): string => 'local');
+
+    $user = app(CreateNewUser::class)->create([
+        'name' => 'Local User',
+        'email' => 'local@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ]);
+
+    expect($user)->toBeInstanceOf(User::class)
+        ->and($user->hasVerifiedEmail())->toBeTrue();
 });

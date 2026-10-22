@@ -1,0 +1,45 @@
+{
+    "layout_preset": "business-sidebar@1.0.0",
+    "scope": "restricted_synthetic_fixture",
+    "status": "passed",
+    "verified_at": "2026-10-21T11:32:00+07:00",
+    "browser": "system Google Chrome via Playwright",
+    "command": "npm run test:layout-presets:browser",
+    "tests": {
+        "passed": 3,
+        "failed": 0
+    },
+    "viewports": [
+        {
+            "name": "desktop",
+            "width": 1440,
+            "height": 1000,
+            "screenshot_sha256": "871aca3f8964fa81f21df472d041c73d83d53c0d43f32604d8a6e05a63286375"
+        },
+        {
+            "name": "tablet",
+            "width": 834,
+            "height": 1112,
+            "screenshot_sha256": "115fe25db56af7fef760ae86c4506f8e430f8b8d038de4a8482bd570af0e094f"
+        },
+        {
+            "name": "phone",
+            "width": 390,
+            "height": 844,
+            "screenshot_sha256": "a7ffc3b6ebbc16fd80064a87c4c7a7e337de4084751a00741da20602ab9db537"
+        }
+    ],
+    "observed": [
+        "No document or body horizontal overflow at any maintained viewport.",
+        "Desktop and tablet collapse preserved visible content.",
+        "Phone drawer opened, navigated to List, closed, and preserved destination identity.",
+        "English-to-Khmer switching updated the shell and content.",
+        "Role-hidden administration destination was absent.",
+        "Manual inspection found readable Khmer text, aligned cards, and no clipped primary controls."
+    ],
+    "limitations": [
+        "Evidence covers the restricted standalone fixture using the exact versioned shell, not a running generated backend/Inertia wrapper.",
+        "Authorization and regeneration evidence remain not run.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}

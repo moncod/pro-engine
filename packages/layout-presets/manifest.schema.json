@@ -1,0 +1,229 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "display_name",
+        "version",
+        "surface",
+        "target",
+        "lifecycle",
+        "selection",
+        "renderer",
+        "compatibility",
+        "languages",
+        "page_patterns",
+        "intended_viewports",
+        "navigation",
+        "evidence",
+        "limitations"
+    ],
+    "properties": {
+        "$schema": { "type": "string" },
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "display_name": { "type": "string", "minLength": 1 },
+        "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "surface": {
+            "enum": ["web_administration", "web_portal", "flutter_mobile"]
+        },
+        "target": { "enum": ["web", "mobile"] },
+        "lifecycle": {
+            "enum": ["draft", "validating", "supported", "deprecated"]
+        },
+        "selection": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ordinary_enabled", "restricted_validation_only"],
+            "properties": {
+                "ordinary_enabled": { "type": "boolean" },
+                "restricted_validation_only": { "type": "boolean" }
+            }
+        },
+        "renderer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "binding"],
+            "properties": {
+                "status": { "enum": ["not_implemented", "implemented"] },
+                "binding": { "type": ["string", "null"] }
+            }
+        },
+        "compatibility": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "standard_profiles",
+                "application_presets",
+                "required_capabilities"
+            ],
+            "properties": {
+                "standard_profiles": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1,
+                    "uniqueItems": true
+                },
+                "application_presets": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1,
+                    "uniqueItems": true
+                },
+                "required_capabilities": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1,
+                    "uniqueItems": true
+                }
+            }
+        },
+        "languages": {
+            "type": "array",
+            "items": { "enum": ["en", "km"] },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "page_patterns": {
+            "type": "array",
+            "items": { "enum": ["dashboard", "list", "form", "detail"] },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "intended_viewports": {
+            "type": "array",
+            "items": { "enum": ["desktop", "tablet", "phone"] },
+            "minItems": 1,
+            "uniqueItems": true
+        },
+        "navigation": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "mode",
+                        "desktop_behavior",
+                        "narrow_behavior",
+                        "preserve_destination_state"
+                    ],
+                    "properties": {
+                        "mode": { "const": "sidebar" },
+                        "desktop_behavior": { "const": "expanded_collapsible" },
+                        "narrow_behavior": { "const": "drawer" },
+                        "preserve_destination_state": { "const": true }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "mode",
+                        "desktop_behavior",
+                        "narrow_behavior",
+                        "preserve_destination_state"
+                    ],
+                    "properties": {
+                        "mode": { "const": "top_navigation" },
+                        "desktop_behavior": { "const": "horizontal" },
+                        "narrow_behavior": { "const": "menu_drawer" },
+                        "preserve_destination_state": { "const": true }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "mode",
+                        "desktop_behavior",
+                        "narrow_behavior",
+                        "preserve_destination_state"
+                    ],
+                    "properties": {
+                        "mode": { "const": "adaptive_bottom_navigation" },
+                        "desktop_behavior": { "const": "navigation_rail" },
+                        "narrow_behavior": { "const": "bottom_navigation" },
+                        "preserve_destination_state": { "const": true }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "mode",
+                        "desktop_behavior",
+                        "narrow_behavior",
+                        "preserve_destination_state"
+                    ],
+                    "properties": {
+                        "mode": { "const": "adaptive_drawer_navigation" },
+                        "desktop_behavior": { "const": "navigation_rail" },
+                        "narrow_behavior": { "const": "drawer" },
+                        "preserve_destination_state": { "const": true }
+                    }
+                }
+            ]
+        },
+        "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "artifact_revision", "verified_at"],
+            "properties": {
+                "status": { "enum": ["not_run", "passed", "failed"] },
+                "artifact_revision": { "type": ["string", "null"] },
+                "verified_at": {
+                    "type": ["string", "null"],
+                    "format": "date-time"
+                }
+            }
+        },
+        "limitations": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "minItems": 1
+        }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "selection": {
+                        "properties": { "ordinary_enabled": { "const": true } }
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "lifecycle": { "const": "supported" },
+                    "selection": {
+                        "properties": {
+                            "restricted_validation_only": { "const": false }
+                        }
+                    },
+                    "renderer": {
+                        "properties": {
+                            "status": { "const": "implemented" },
+                            "binding": { "type": "string", "minLength": 1 }
+                        }
+                    },
+                    "evidence": {
+                        "properties": {
+                            "status": { "const": "passed" },
+                            "artifact_revision": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "verified_at": {
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}

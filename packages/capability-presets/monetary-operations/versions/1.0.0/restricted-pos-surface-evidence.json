@@ -1,0 +1,33 @@
+{
+    "capability": "monetary-operations@1.0.0",
+    "scope": "restricted_pos_api_and_bilingual_ui",
+    "status": "passed",
+    "artifact_revision": "e8b1cff269d469dbec6bc4f5d944e88359b59ddb974d24479cebf60e93c4d8e8",
+    "artifact_files": 107,
+    "verification": {
+        "postgresql_migrate_seed": "passed",
+        "backend_tests": 9,
+        "backend_assertions": 37,
+        "permission_enforcement": "passed",
+        "idempotency_header_contract": "passed",
+        "decimal_string_request_response": "passed",
+        "openapi_contract": "passed",
+        "english_khmer_messages": "passed",
+        "frontend_typecheck": "passed",
+        "frontend_tests": 1,
+        "frontend_build": "passed",
+        "pint": "passed",
+        "phpstan": "passed",
+        "isolated_docker_start": "passed",
+        "authenticated_pos_submit": "passed",
+        "english_wide_browser": "passed",
+        "khmer_wide_browser": "passed",
+        "english_375px_browser": "passed",
+        "khmer_375px_browser": "passed",
+        "live_locale_switch": "passed",
+        "generated_asset_loading": "passed",
+        "web_api_route_names_isolated": "passed"
+    },
+    "promotion": "promoted",
+    "remaining": []
+}

@@ -1,0 +1,21 @@
+{
+    "capability": "accounting-ledger@1.0.0",
+    "artifact_revision": "f7040447744c1be05bdb350e37fd422eb2b495d1449b8e86760b575ea0cf9a03",
+    "artifact_files": 107,
+    "decision": "promoted",
+    "lifecycle": "supported",
+    "passed": [
+        "exact_balanced_posting",
+        "maker_checker_separation",
+        "immutable_posting_and_linked_reversal",
+        "close_period_and_later_day_reconciliation",
+        "authenticated_permission_checked_api",
+        "repeatable_postgresql_seed",
+        "responsive_english_khmer_browser_workflow",
+        "localized_date_and_status",
+        "no_page_horizontal_overflow",
+        "generated_asset_and_network_loading"
+    ],
+    "remaining": [],
+    "excluded_scope": ["savings_lending", "lig_tenancy"]
+}

@@ -1,0 +1,31 @@
+{
+    "layout_preset": "business-sidebar@1.0.0",
+    "scope": "restricted_generated_backend",
+    "status": "passed",
+    "verified_at": "2026-10-21T12:20:10+07:00",
+    "artifact_revision": "6c81b99cd09f01ffbe911010a45a3be39a3b971638cad5e30952d1d91c4e6639",
+    "test_file_sha256": "fe05f364fe3f28502076292344f9634f961b86955d81a5a09a0ff54341b98f4f",
+    "command": "php artisan test tests/Feature/BusinessSidebarNavigationTest.php --display-warnings",
+    "environment": {
+        "dependency_install": "official composer:2 container on tor2build-dependency-egress",
+        "test_runtime": "host PHP 8.4 with pcntl and pdo_pgsql",
+        "database": "dedicated PostgreSQL 17 test database"
+    },
+    "tests": {
+        "passed": 2,
+        "failed": 0,
+        "assertions": 20,
+        "warnings": 0
+    },
+    "observed": [
+        "The unauthenticated login response shared auth.user as null.",
+        "A staff user with the production-equivalent assets.view permission received a successful Assets Inertia response.",
+        "The generated Inertia response shared the exact staff role list used by the sidebar visibility policy.",
+        "Database migrations and both tests ran against a dedicated PostgreSQL database."
+    ],
+    "limitations": [
+        "The Composer container lacks pcntl, so only dependency installation ignored that platform requirement; the test runtime itself had pcntl enabled.",
+        "This evidence covers the generated guest/staff sidebar integration test; the full backend suite and independently extracted archive are recorded separately.",
+        "This report does not authorize ordinary selection or preset promotion."
+    ]
+}
