@@ -23,7 +23,7 @@
 /resources/js/wayfinder/
 
 # Node.js
-/node_modules/
+**/node_modules/
 /services/build-worker/node_modules/
 /services/build-worker/dist/
 npm-debug.log*

@@ -193,6 +193,7 @@ test('authenticated user receives exact permission context for top navigation', 
         'email' => 'portal@example.test',
         'password' => 'test-password',
         'province_id' => $province->id,
+        'active' => true,
     ]);
     $user->givePermissionTo(Permission::findOrCreate('assets.view', 'web'));
 

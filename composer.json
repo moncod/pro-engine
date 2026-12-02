@@ -1,13 +1,22 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/vue-starter-kit",
+    "name": "moncod/tor2build",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "An evidence-backed workspace that turns software TOR documents into reviewed specifications, delivery documents, and verified application source code.",
     "keywords": [
+        "ai",
+        "code-generation",
+        "document-generation",
         "laravel",
-        "framework"
+        "requirements-engineering",
+        "tor"
     ],
-    "license": "MIT",
+    "homepage": "https://github.com/moncod/pro-engine",
+    "license": "Apache-2.0",
+    "support": {
+        "issues": "https://github.com/moncod/pro-engine/issues",
+        "source": "https://github.com/moncod/pro-engine"
+    },
     "require": {
         "php": "^8.3",
         "firebase/php-jwt": "^7.0",

@@ -28,9 +28,10 @@ Required trusted settings are `CODING_AGENT_PROVIDER`, `OPENAI_AUTH_MODE`,
 `LOCAL_DOCKER_DEPENDENCY_NETWORK`; E2B credentials are required only when the optional
 `e2b` provider is selected. In `auto` mode, an eligible user may authorize ChatGPT plan usage through
 Settings; `OPENAI_API_KEY` is only an optional fallback. In `chatgpt` mode, each initiating
-user must have an active connection and at least one account-visible model. Automatic mode
-resolves GPT-6.1 Sol, GPT-6 Astra, GPT-6 Luna, then the first catalog model in that order;
-manual mode pins the selected catalog model. If that manual model disappears, requests use
+user must have an active connection and at least one returned catalog model. The catalog is
+not an entitlement check; a completed inference is the authority for access to a selected
+model on that request. Automatic mode applies the application's configured preference order
+to the current catalog; manual mode pins the selected catalog model. If that manual model disappears, requests use
 the automatic fallback while the preserved choice and warning remain visible. Never place tokens,
 API keys, or these settings in
 the generated tree or worker subprocess environment. The deterministic mock is permitted
@@ -44,6 +45,12 @@ after `turn/completed` reports `completed`. Each call launches a fresh child pro
 refreshed OAuth token is supplied through `ACCESS_TOKEN` before `thread/resume`. Tokens are
 never written to Codex config or command arguments. The private Codex home contains thread
 history and must follow the same access and retention controls as source artifacts.
+
+The integration is based on OpenAI's public Sign in with ChatGPT and Codex app-server
+documentation. It is currently subject to the documented preview limitations. Recheck
+https://developers.openai.com/siwc/token-sharing-open-source and its Codex app-server and
+preview-limitations pages before each release instead of assuming the OAuth scopes, protocol,
+supported fields, or plan eligibility are stable.
 
 The app-server has an empty private working directory, read-only sandbox policy, no approval
 path, and instructions forbidding its internal tools. Its structured requests still pass

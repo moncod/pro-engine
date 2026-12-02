@@ -1,6 +1,9 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
+    "name": "tor2build",
     "private": true,
+    "description": "Web interface for the TOR2Build evidence-backed software planning and generation workspace.",
+    "license": "Apache-2.0",
     "type": "module",
     "scripts": {
         "build": "vp build",
@@ -54,5 +57,10 @@
         "@tailwindcss/oxide-win32-x64-msvc": "^4.0.1",
         "lightningcss-linux-x64-gnu": "^1.29.1",
         "lightningcss-win32-x64-msvc": "^1.29.1"
+    },
+    "overrides": {
+        "cross-spawn": "7.1.2",
+        "minimatch": "11.0.10",
+        "ws": "8.23.1"
     }
 }

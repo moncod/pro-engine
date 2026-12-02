@@ -180,6 +180,7 @@ test('authenticated staff receives exact role context for sidebar visibility', f
         'email' => 'navigation@example.test',
         'password' => 'test-password',
         'province_id' => $province->id,
+        'active' => true,
     ]);
     $role = Role::findOrCreate('staff', 'web');
     $role->givePermissionTo(Permission::findOrCreate('assets.view', 'web'));

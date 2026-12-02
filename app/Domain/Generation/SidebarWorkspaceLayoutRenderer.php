@@ -182,6 +182,7 @@ test('authenticated staff receives exact role context for collapsed navigation',
         'email' => 'workspace@example.test',
         'password' => 'test-password',
         'province_id' => $province->id,
+        'active' => true,
     ]);
     $role = Role::findOrCreate('staff', 'web');
     $role->givePermissionTo(Permission::findOrCreate('assets.view', 'web'));

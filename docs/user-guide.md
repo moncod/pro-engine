@@ -2,9 +2,10 @@
 
 1. Sign in, then open **Settings → ChatGPT connection**. Choose **Continue with ChatGPT**,
    authorize ChatGPT plan usage, and leave **Automatic — TOR2Build recommended** selected
-   or choose an account-visible model manually. Automatic mode currently prioritizes
-   GPT-6.1 Sol, then GPT-6 Astra, then GPT-6 Luna. ChatGPT Plus/Pro usage is subject to the
-   account's plan limits. Reconnect when the grant expires or is revoked;
+   or choose a returned catalog model manually. The catalog is not an entitlement check;
+   only a successfully completed inference confirms access for that request. ChatGPT plan
+   usage is subject to plan eligibility, limits, credits, and workspace controls. Reconnect
+   when the grant expires or is revoked;
    use Disconnect to revoke the renewable session and erase the locally stored credentials.
    Coding generation uses Codex app-server with this OAuth connection by default, so it
    does not need `OPENAI_API_KEY`. The direct OpenAI provider remains an operator-selected

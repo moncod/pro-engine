@@ -16,7 +16,7 @@ function staff(Province $province): User
         ->map(fn (string $name) => Permission::findOrCreate($name, 'web'));
     $role = Role::findOrCreate('staff', 'web');
     $role->syncPermissions($permissions);
-    $user = User::query()->create(['name' => 'Staff', 'email' => strtolower($province->code).'@example.test', 'password' => 'test-only', 'province_id' => $province->id]);
+    $user = User::query()->create(['name' => 'Staff', 'email' => strtolower($province->code).'@example.test', 'password' => 'test-only', 'province_id' => $province->id, 'active' => true]);
     $user->assignRole($role);
 
     return $user;

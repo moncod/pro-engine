@@ -575,7 +575,7 @@ test('restricted sidebar workspace renderer installs the exact shell determinist
         ->and($first['backend/app/Http/Middleware/HandleInertiaRequests.php'])
         ->toContain("'roles' => \$request->user()->getRoleNames()->values()->all()")
         ->and($first['backend/tests/Feature/SidebarWorkspaceNavigationTest.php'])
-        ->toContain("where('auth.user', null)", "Role::findOrCreate('staff', 'web')")
+        ->toContain("where('auth.user', null)", "Role::findOrCreate('staff', 'web')", "'active' => true")
         ->and($manifest['layout_preset'])->toBe([
             'surface' => 'web_portal',
             'id' => 'sidebar-workspace',
@@ -867,7 +867,7 @@ test('restricted compact sidebar renderer installs the exact shell deterministic
         ->and($first['backend/app/Http/Middleware/HandleInertiaRequests.php'])
         ->toContain("'roles' => \$request->user()->getRoleNames()->values()->all()")
         ->and($first['backend/tests/Feature/CompactSidebarNavigationTest.php'])
-        ->toContain("where('auth.user', null)", "Role::findOrCreate('staff', 'web')")
+        ->toContain("where('auth.user', null)", "Role::findOrCreate('staff', 'web')", "'active' => true")
         ->and($manifest['layout_preset'])->toBe([
             'surface' => 'web_administration',
             'id' => 'compact-sidebar',
@@ -1172,7 +1172,7 @@ test('top navigation renderer installs the exact shell deterministically in both
         ->and($first['backend/app/Http/Middleware/HandleInertiaRequests.php'])
         ->toContain("getAllPermissions()->pluck('name')->values()->all()")
         ->and($first['backend/tests/Feature/TopNavigationTest.php'])
-        ->toContain("where('auth.user', null)", "Permission::findOrCreate('assets.view', 'web')")
+        ->toContain("where('auth.user', null)", "Permission::findOrCreate('assets.view', 'web')", "'active' => true")
         ->and($manifest['layout_preset'])->toBe([
             'surface' => 'web_portal',
             'id' => 'top-navigation',
@@ -1423,6 +1423,7 @@ test('restricted renderer installs the exact versioned shell into a synthetic ge
             "where('auth.user', null)",
             "Permission::findOrCreate('assets.view', 'web')",
             "where('auth.user.roles', ['staff'])",
+            "'active' => true",
         )
         ->and($manifest['layout_preset'])->toBe([
             'surface' => 'web_administration',
